@@ -366,11 +366,13 @@ export default function ProductDetailPage() {
           </div>
         </div>
         <div>
-          <h1 className="mb-md text-3xl font-bold leading-tight text-on-surface sm:text-4xl lg:text-5xl">{product.name}</h1>
+          <h1 className="mb-3 text-2xl font-semibold leading-snug tracking-tight text-on-surface sm:text-3xl">
+            {product.name}
+          </h1>
 
           {/* Price block: prefer variant price if selected, show original+discount when both available */}
           {(() => {
-            const formatCurrency = (n) => `${Number(n || 0).toLocaleString('vi-VN')} VNĐ`;
+            const formatCurrency = (n) => `${Number(n || 0).toLocaleString('vi-VN')}₫`;
             const pv = selectedVariant || {};
             const originalPrice = Number(
               pv.price ?? pv.unit_price ?? pv.original_price ?? pv.regular_price ?? product.originalPrice ?? product.price ?? 0
@@ -380,29 +382,41 @@ export default function ProductDetailPage() {
             );
             const finalPrice = Math.max(originalPrice - discountAmount, 0);
             const showBoth = originalPrice > 0 && discountAmount > 0 && finalPrice < originalPrice;
+            const discountPercent = showBoth ? Math.round((discountAmount / originalPrice) * 100) : 0;
             if (showBoth) {
               return (
-                <div className="mb-md">
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <div className="text-on-surface-variant line-through ">{formatCurrency(originalPrice)}</div>
-                    <div className=" text-red-500 font-bold text-3xl md:text-4xl">{formatCurrency(finalPrice)}</div>
+                <div className="mb-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-2xl font-semibold tabular-nums text-on-surface sm:text-3xl">
+                      {formatCurrency(finalPrice)}
+                    </span>
+                    <span className="text-sm tabular-nums text-on-surface-variant line-through">
+                      {formatCurrency(originalPrice)}
+                    </span>
+                    {discountPercent > 0 && (
+                      <span className="inline-flex items-center rounded-md bg-error-container/70 px-2 py-0.5 text-xs font-semibold tabular-nums text-error">
+                        -{discountPercent}%
+                      </span>
+                    )}
                   </div>
-                  <div className="text-sm text-on-surface-variant mt-2">Chưa có đánh giá</div>
+                  <div className="mt-2 text-xs text-on-surface-variant">Chưa có đánh giá</div>
                 </div>
               );
             }
             const display = finalPrice || originalPrice || 0;
             return (
-              <div className="mb-md">
-                <div className="font-bold text-3xl md:text-4xl">{formatCurrency(display)}</div>
-                <div className="text-sm text-on-surface-variant mt-2">Chưa có đánh giá</div>
+              <div className="mb-5">
+                <div className="text-2xl font-semibold tabular-nums text-on-surface sm:text-3xl">
+                  {formatCurrency(display)}
+                </div>
+                <div className="mt-2 text-xs text-on-surface-variant">Chưa có đánh giá</div>
               </div>
             );
           })()}
 
-          <hr className="my-4 border-t border-divider" />
-          <h3 className="text-2xl font-semibold mb-3">Mô tả sản phẩm</h3>
-          <p className="mb-4 text-base leading-7 text-on-surface-variant sm:text-lg">{product.description}</p>
+          <hr className="my-5 border-t border-outline-variant" />
+          <h3 className="mb-2 text-base font-semibold text-on-surface">Mô tả sản phẩm</h3>
+          <p className="mb-5 text-sm leading-6 text-on-surface-variant sm:text-base">{product.description}</p>
 
           {variants.length > 0 && (
             <div className="space-y-5">
@@ -441,7 +455,7 @@ export default function ProductDetailPage() {
                               } ${available ? 'cursor-pointer hover:border-primary' : 'cursor-not-allowed opacity-35'}`}
                             >
                               <span
-                                className="block h-6 w-6 rounded-full border border-outline-variant"
+                                className="block h-5 w-5 rounded-full border border-white/25 ring-1 ring-black/15"
                                 style={{ backgroundColor: option.hex }}
                               />
                               <span>{option.display}</span>
