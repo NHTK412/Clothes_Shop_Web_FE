@@ -109,6 +109,14 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+### Running with Docker
+
+```bash
+docker compose up --build
+```
+
+The production SPA is built with Vite and served via Nginx with security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), gzip compression, and SPA fallback routing on `http://localhost:5173`.
+
 ## Available Scripts
 
 | Command | Description |
