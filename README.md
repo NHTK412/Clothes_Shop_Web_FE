@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="#screenshots">Screenshots</a> &middot;
   <a href="#getting-started">Getting Started</a> &middot;
   <a href="#tech-stack">Tech Stack</a> &middot;
   <a href="#repository-structure">Structure</a> &middot;
+  <a href="#screenshots">Screenshots</a> &middot;
   <a href="#deployment">Deployment</a> &middot;
   <a href="README-VIE.md">Tiếng Việt</a>
 </p>
@@ -36,14 +36,6 @@
 ## Introduction
 
 Single-page storefront and back-office UI built for the [Clothes Shop Laravel API](https://github.com/NHTK412/Clothes_Shop_Web). Covers product discovery with variant/attribute filtering, cart and voucher checkout (COD & VNPAY), GHN order tracking, Google OAuth2 sign-in, and role-gated store management under `/admin`.
-
-## Screenshots
-
-| Storefront Home | Product Catalog & Filters |
-| :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="Storefront Home" width="440" /> | <img src="docs/screenshots/products.png" alt="Product Catalog" width="440" /> |
-| **Product Detail & Variants** | **Admin Product Management** |
-| <img src="docs/screenshots/product-detail.png" alt="Product Detail" width="440" /> | <img src="docs/screenshots/admin.png" alt="Admin Product Management" width="440" /> |
 
 ## Tech Stack
 
@@ -113,6 +105,14 @@ Builds the production bundle in a Node 22 stage and serves `dist/` via Nginx on 
 | `src/pages/auth` | Login, register, forgot/reset password |
 | `src/router` | `PublicRouter`, `CustomerRouter`, and `AdminRouter` route guards |
 | `src/services` | REST client modules mapped to backend endpoints |
+
+## Screenshots
+
+| Storefront Home | Product Catalog & Filters |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Storefront Home" width="100%" /> | <img src="docs/screenshots/products.png" alt="Product Catalog" width="100%" /> |
+| **Product Detail & Variants** | **Admin Product Management** |
+| <img src="docs/screenshots/product-detail.png" alt="Product Detail" width="100%" /> | <img src="docs/screenshots/admin.png" alt="Admin Product Management" width="100%" /> |
 
 ## Deployment
 

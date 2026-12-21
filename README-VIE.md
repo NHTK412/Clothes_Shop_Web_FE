@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="#giao-dien">Giao diện</a> &middot;
   <a href="#cai-dat-nhanh">Cài đặt</a> &middot;
   <a href="#cong-nghe">Công nghệ</a> &middot;
   <a href="#cau-truc-ma-nguon">Cấu trúc</a> &middot;
+  <a href="#giao-dien">Giao diện</a> &middot;
   <a href="#trien-khai">Triển khai</a> &middot;
   <a href="README.md">English</a>
 </p>
@@ -36,14 +36,6 @@
 ## Giới thiệu
 
 Ứng dụng web SPA cho khách hàng và quản trị viên, kết nối trực tiếp với [Clothes Shop Laravel API](https://github.com/NHTK412/Clothes_Shop_Web). Hỗ trợ tìm kiếm & lọc sản phẩm theo biến thể/thuộc tính, giỏ hàng, áp mã giảm giá, thanh toán COD/VNPAY, theo dõi vận đơn GHN, đăng nhập Google OAuth2 và khu vực quản trị phân quyền tại `/admin`.
-
-## Giao diện
-
-| Trang chủ | Danh sách sản phẩm & Bộ lọc |
-| :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="Trang chủ Clothes Shop" width="440" /> | <img src="docs/screenshots/products.png" alt="Danh sách sản phẩm" width="440" /> |
-| **Chi tiết sản phẩm & Biến thể** | **Quản trị sản phẩm (Admin)** |
-| <img src="docs/screenshots/product-detail.png" alt="Chi tiết sản phẩm" width="440" /> | <img src="docs/screenshots/admin.png" alt="Quản trị sản phẩm" width="440" /> |
 
 ## Công nghệ
 
@@ -113,6 +105,14 @@ Build bản production bằng Node 22 rồi phục vụ `dist/` qua Nginx tại 
 | `src/pages/auth` | Đăng nhập, đăng ký, quên/đặt lại mật khẩu |
 | `src/router` | Route guard `PublicRouter`, `CustomerRouter`, `AdminRouter` |
 | `src/services` | Các module gọi REST API tương ứng backend |
+
+## Giao diện
+
+| Trang chủ | Danh sách sản phẩm & Bộ lọc |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Trang chủ Clothes Shop" width="100%" /> | <img src="docs/screenshots/products.png" alt="Danh sách sản phẩm" width="100%" /> |
+| **Chi tiết sản phẩm & Biến thể** | **Quản trị sản phẩm (Admin)** |
+| <img src="docs/screenshots/product-detail.png" alt="Chi tiết sản phẩm" width="100%" /> | <img src="docs/screenshots/admin.png" alt="Quản trị sản phẩm" width="100%" /> |
 
 ## Triển khai
 
