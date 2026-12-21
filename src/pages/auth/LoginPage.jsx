@@ -18,6 +18,14 @@ const LoginPage = () => {
     const [loading, setLoading] = useState(false);
 
     const handleGoogleLogin = async () => {
+        if (!auth || !googleProvider) {
+            notification.warning({
+                title: "Chưa cấu hình đăng nhập Google",
+                description: "Vui lòng cấu hình biến môi trường Firebase để sử dụng tính năng này.",
+            });
+            return;
+        }
+
         try {
             const result = await signInWithPopup(auth, googleProvider);
             const idToken = await result.user.getIdToken();
