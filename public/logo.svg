@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Clothes Shop Logo">
+  <defs>
+    <linearGradient id="cs-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0052FF"/>
+      <stop offset="100%" stop-color="#003EC7"/>
+    </linearGradient>
+    <linearGradient id="cs-shine" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cs-bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cs-shine)"/>
+  <!-- Minimalist hanger hook -->
+  <path d="M28.5 21.5C28.5 19.3 30.1 17.5 32.2 17.5C34.2 17.5 35.8 19.1 35.8 21C35.8 22.8 34.5 24 32.8 24.8L32 25.2V27" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Structured garment shoulder & silhouette -->
+  <path d="M32 27L16.5 36.2C15.2 37 15.7 39 17.2 39H20.5V45.5C20.5 46.6 21.4 47.5 22.5 47.5H41.5C42.6 47.5 43.5 46.6 43.5 45.5V39H46.8C48.3 39 48.8 37 47.5 36.2L32 27Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle collar V accent -->
+  <path d="M27.5 29.8L32 34L36.5 29.8" stroke="#B7C4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -56,8 +56,9 @@ const ClientHeader = () => {
     return (
         <header className="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
             <div className="relative mx-auto flex w-full max-w-max-width items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-10">
-                <Link className="shrink-0 text-xl font-bold tracking-tighter text-primary sm:text-2xl" to="/">
-                    Clothes Shop
+                <Link className="flex shrink-0 items-center gap-2.5 text-xl font-bold tracking-tighter text-primary sm:text-2xl" to="/">
+                    <img src="/logo.svg" alt="Clothes Shop" className="h-8 w-8 sm:h-9 sm:w-9" />
+                    <span>Clothes Shop</span>
                 </Link>
                 <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex">
                     {navigationLinks.map((item) => (

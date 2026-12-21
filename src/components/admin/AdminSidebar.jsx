@@ -113,14 +113,16 @@ const AdminSidebar = ({ isOpen = false, onClose = () => { } }) => {
     >
       {/* Logo Section */}
       <div className="mb-5 flex min-h-12 items-center justify-between px-2 md:justify-center lg:justify-start">
-        <div className="min-w-0">
-          <h1 className="truncate font-headline-sm text-headline-sm font-bold text-primary">
-            <span className="md:hidden lg:inline">Clothes Shop</span>
-            <span className="hidden md:inline lg:hidden">CS</span>
-          </h1>
-          <p className="mt-1 text-label-sm uppercase tracking-widest text-on-surface-variant md:hidden lg:block">
-            Hệ thống quản trị
-          </p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9 shrink-0" />
+          <div className="min-w-0 md:hidden lg:block">
+            <h1 className="truncate font-headline-sm text-headline-sm font-bold text-primary">
+              Clothes Shop
+            </h1>
+            <p className="mt-0.5 text-label-sm uppercase tracking-widest text-on-surface-variant">
+              Hệ thống quản trị
+            </p>
+          </div>
         </div>
         <button
           type="button"
