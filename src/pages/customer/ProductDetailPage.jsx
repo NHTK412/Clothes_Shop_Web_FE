@@ -366,7 +366,7 @@ export default function ProductDetailPage() {
           </div>
         </div>
         <div>
-          <h1 className="mb-md text-3xl font-bold leading-tight text-blue-800 sm:text-4xl lg:text-5xl">{product.name}</h1>
+          <h1 className="mb-md text-3xl font-bold leading-tight text-on-surface sm:text-4xl lg:text-5xl">{product.name}</h1>
 
           {/* Price block: prefer variant price if selected, show original+discount when both available */}
           {(() => {
@@ -435,11 +435,13 @@ export default function ProductDetailPage() {
                               disabled={!available}
                               onClick={() => handleAttributeSelect(group.key, option.value)}
                               className={`inline-flex h-11 items-center gap-2 rounded-md border px-3 text-sm font-medium transition ${
-                                selected ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-300 bg-white text-gray-800'
-                              } ${available ? 'cursor-pointer hover:border-blue-500' : 'cursor-not-allowed opacity-35'}`}
+                                selected
+                                  ? 'border-primary bg-primary/15 text-primary ring-1 ring-primary/30'
+                                  : 'border-outline-variant bg-surface-container-lowest text-on-surface'
+                              } ${available ? 'cursor-pointer hover:border-primary' : 'cursor-not-allowed opacity-35'}`}
                             >
                               <span
-                                className="block h-6 w-6 rounded-full border border-black/15"
+                                className="block h-6 w-6 rounded-full border border-outline-variant"
                                 style={{ backgroundColor: option.hex }}
                               />
                               <span>{option.display}</span>
@@ -455,8 +457,8 @@ export default function ProductDetailPage() {
                             onClick={() => handleAttributeSelect(group.key, option.value)}
                             className={`min-w-18 rounded-md border px-5 py-2.5 text-sm font-medium transition-colors ${
                               selected
-                                ? 'border-blue-600 bg-blue-600 text-white'
-                                : 'border-gray-300 bg-white text-gray-800 hover:border-blue-500'
+                                ? 'border-primary bg-primary text-on-primary'
+                                : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary'
                             } ${available ? '' : 'cursor-not-allowed opacity-35'}`}
                           >
                             {option.display}
@@ -471,24 +473,24 @@ export default function ProductDetailPage() {
           )}
 
           <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-            <div className="flex items-center border rounded-md overflow-hidden">
+            <div className="flex items-center overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface">
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-4 py-3 text-lg"
+                className="px-4 py-3 text-lg transition-colors hover:bg-surface-container"
               >
                 –
               </button>
-              <div className="px-6 py-3 border-l border-r text-lg">{quantity}</div>
+              <div className="border-x border-outline-variant px-6 py-3 text-lg tabular-nums">{quantity}</div>
               <button
                 onClick={() => setQuantity((q) => q + 1)}
-                className="px-4 py-3 text-lg"
+                className="px-4 py-3 text-lg transition-colors hover:bg-surface-container"
               >
                 +
               </button>
             </div>
 
             <button
-              className="order-3 w-full rounded-md bg-blue-600 px-8 py-3 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400 sm:order-none sm:w-auto sm:flex-1 md:flex-initial"
+              className="order-3 w-full rounded-md bg-primary px-8 py-3 font-medium text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50 sm:order-none sm:w-auto sm:flex-1 md:flex-initial"
               type="button"
               disabled={addingToCart || Number(selectedVariant?.stock || 0) <= 0 || !selectedVariant?.id}
               onClick={handleAddToCart}>
@@ -497,10 +499,10 @@ export default function ProductDetailPage() {
 
             <button
               aria-label={product.isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
-              className={`border p-3 rounded-md transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`rounded-md border p-3 transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
                 product.isFavorite
-                  ? "border-red-500 bg-red-50 text-red-600"
-                  : "border-gray-300 bg-white text-gray-700 hover:border-red-400 hover:text-red-500"
+                  ? "border-error bg-error-container/50 text-error"
+                  : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-error hover:text-error"
               }`}
               type="button"
               disabled={favoriteLoading}
