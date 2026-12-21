@@ -18,7 +18,8 @@
   <a href="#getting-started">Getting Started</a> &middot;
   <a href="#tech-stack">Tech Stack</a> &middot;
   <a href="#repository-structure">Structure</a> &middot;
-  <a href="#deployment">Deployment</a>
+  <a href="#deployment">Deployment</a> &middot;
+  <a href="README-VIE.md">Tiếng Việt</a>
 </p>
 
 <p align="center">
