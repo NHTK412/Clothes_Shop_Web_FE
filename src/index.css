@@ -144,7 +144,15 @@
 }
 
 .admin-shell-content table:not([class*="min-w-"]) {
-    min-width: 720px;
+    min-width: 880px;
+}
+
+.admin-shell-content table th {
+    white-space: nowrap;
+}
+
+.admin-shell-content table td {
+    vertical-align: middle;
 }
 
 @media (max-width: 767px) {

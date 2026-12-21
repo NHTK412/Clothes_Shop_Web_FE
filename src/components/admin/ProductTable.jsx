@@ -70,22 +70,22 @@ const ProductTable = ({ products = [], onEdit, onDelete, onView, sortConfig, onS
   return (
     <div className="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
       <div className="overflow-x-auto custom-scrollbar">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full min-w-[920px] text-left border-collapse">
           <thead>
             <tr className="border-b border-outline-variant bg-surface-container-low">
-              <th className="px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <th className="w-[36%] min-w-[260px] px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">
                 {renderSortHeader('name', 'Sản phẩm')}
               </th>
-              <th className="px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <th className="w-[16%] px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">
                 {renderSortHeader('category', 'Danh mục')}
               </th>
-              <th className="px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <th className="w-[22%] min-w-[210px] px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">
                 {renderSortHeader('price', 'Giá')}
               </th>
-              <th className="px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <th className="w-[14%] px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap">
                 {renderSortHeader('stock', 'Tồn kho')}
               </th>
-              <th className="px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">
+              <th className="w-[12%] px-md py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap">
                 Hành động
               </th>
             </tr>
@@ -102,46 +102,50 @@ const ProductTable = ({ products = [], onEdit, onDelete, onView, sortConfig, onS
                         src={product.image}
                       />
                     </div>
-                    <div>
-                      <p className="font-label-md text-label-md text-on-surface">{product.name}</p>
+                    <div className="min-w-0">
+                      <p className="font-label-md text-label-md text-on-surface leading-snug line-clamp-2">{product.name}</p>
                     </div>
                   </div>
                 </td>
-                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface">
+                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">
                   {product.category}
                 </td>
-                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface font-semibold">
+                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface tabular-nums">
                   {(() => {
                     const price = formatPrice(product);
                     return (
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-on-surface-variant">Giá gốc:</span>
-                          <span>{price.basePrice}</span>
+                      <div className="space-y-1 min-w-[185px]">
+                        <div className="flex items-center justify-between gap-3 whitespace-nowrap">
+                          <span className="text-xs text-on-surface-variant">Giá gốc:</span>
+                          <span className="font-medium">{price.basePrice}</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-on-surface-variant">Giảm giá:</span>
-                          <span className="text-error">{price.discountAmount}</span>
+                        <div className="flex items-center justify-between gap-3 whitespace-nowrap">
+                          <span className="text-xs text-on-surface-variant">Giảm giá:</span>
+                          <span className="font-medium text-error">{price.discountAmount}</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-on-surface-variant">Giá hiện tại:</span>
-                          <span className="font-semibold">{price.currentPrice}</span>
+                        <div className="flex items-center justify-between gap-3 whitespace-nowrap border-t border-outline-variant/40 pt-1">
+                          <span className="text-xs text-on-surface-variant">Hiện tại:</span>
+                          <span className="font-semibold text-on-surface">{price.currentPrice}</span>
                         </div>
                       </div>
                     );
                   })()}
                 </td>
-                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface">
+                <td className="px-md py-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">
                   {(() => {
                     const stockValue = getStockValue(product);
                     return stockValue === 0 ? (
-                      <span className="text-error">Hết hàng</span>
+                      <span className="inline-flex items-center rounded-full bg-error-container/60 px-2.5 py-0.5 text-xs font-medium text-error">
+                        Hết hàng
+                      </span>
                     ) : (
-                      `Còn ${stockValue} sản phẩm`
+                      <span className="inline-flex items-center rounded-full bg-surface-container px-2.5 py-0.5 text-xs font-medium text-on-surface">
+                        Còn {stockValue} sản phẩm
+                      </span>
                     );
                   })()}
                 </td>
-                <td className="px-md py-4 text-right">
+                <td className="px-md py-4 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-xs">
                     <button
                       onClick={() => onView(product.id)}

@@ -80,15 +80,15 @@ const OrdersTable = ({ orders = [], isLoading = false, onViewAll }) => {
         </button>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left">
+        <table className="w-full min-w-[820px] text-left">
           <thead className="bg-surface-container-low">
             <tr>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Mã đơn hàng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Khách hàng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Ngày đặt</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Tổng cộng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Trạng thái</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant">Hành động</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Mã đơn hàng</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Khách hàng</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Ngày đặt</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Tổng cộng</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Trạng thái</th>
+              <th className="px-md py-4 font-label-md text-on-surface-variant text-right whitespace-nowrap">Hành động</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-outline-variant">
