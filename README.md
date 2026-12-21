@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/logo-banner.svg" alt="Clothes Shop" width="560" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/logo.svg" />
+    <img src="public/logo.svg" alt="Clothes Shop" width="76" />
+  </picture>
 </p>
 
 <h3 align="center">Clothes Shop</h3>
