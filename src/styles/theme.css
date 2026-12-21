@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Clothes Shop Centralized Color Palette (Light & Dark Mode)
+   Edit tokens here to re-theme the entire Storefront and Admin Portal.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent */
+  --cs-primary: #003ec7;
+  --cs-primary-container: #0052ff;
+  --cs-on-primary: #ffffff;
+  --cs-primary-fixed: #dde4ff;
+  --cs-primary-fixed-dim: #b7c4ff;
+  --cs-on-primary-fixed: #001452;
+  --cs-on-primary-fixed-variant: #0038b6;
+  --cs-on-primary-container: #dfe3ff;
+  --cs-inverse-primary: #b7c4ff;
+  --cs-surface-tint: #004ced;
+
+  /* Neutrals & Surfaces */
+  --cs-background: #f5f7fb;
+  --cs-surface: #f5f7fb;
+  --cs-surface-bright: #f8fafc;
+  --cs-surface-dim: #d8dadc;
+  --cs-surface-container-lowest: #ffffff;
+  --cs-surface-container-low: #f8fafc;
+  --cs-surface-container: #eef2f6;
+  --cs-surface-container-high: #e2e8f0;
+  --cs-surface-container-highest: #cbd5e1;
+  --cs-surface-variant: #e2e8f0;
+  --cs-inverse-surface: #1e293b;
+  --cs-inverse-on-surface: #f1f5f9;
+
+  /* Text & Borders */
+  --cs-on-background: #0f172a;
+  --cs-on-surface: #0f172a;
+  --cs-on-surface-variant: #64748b;
+  --cs-outline: #94a3b8;
+  --cs-outline-variant: #e2e8f0;
+
+  /* Secondary & Tertiary */
+  --cs-secondary: #475569;
+  --cs-on-secondary: #ffffff;
+  --cs-secondary-container: #e2e8f0;
+  --cs-on-secondary-container: #334155;
+  --cs-secondary-fixed: #d8e3f7;
+  --cs-secondary-fixed-dim: #bcc7da;
+  --cs-on-secondary-fixed: #0f172a;
+  --cs-on-secondary-fixed-variant: #334155;
+  --cs-tertiary: #394f73;
+  --cs-on-tertiary: #ffffff;
+  --cs-tertiary-container: #51678d;
+  --cs-on-tertiary-container: #dae5ff;
+  --cs-tertiary-fixed: #d6e3ff;
+  --cs-tertiary-fixed-dim: #b1c7f2;
+  --cs-on-tertiary-fixed: #001b3d;
+  --cs-on-tertiary-fixed-variant: #31476b;
+
+  /* Semantic */
+  --cs-error: #dc2626;
+  --cs-on-error: #ffffff;
+  --cs-error-container: #fee2e2;
+  --cs-on-error-container: #991b1b;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Brand & Accent */
+  --cs-primary: #4d88ff;
+  --cs-primary-container: #2563eb;
+  --cs-on-primary: #ffffff;
+  --cs-primary-fixed: #172554;
+  --cs-primary-fixed-dim: #1e3a8a;
+  --cs-on-primary-fixed: #dbeafe;
+  --cs-on-primary-fixed-variant: #93c5fd;
+  --cs-on-primary-container: #eff6ff;
+  --cs-inverse-primary: #003ec7;
+  --cs-surface-tint: #4d88ff;
+
+  /* Neutrals & Surfaces */
+  --cs-background: #0b1120;
+  --cs-surface: #0b1120;
+  --cs-surface-bright: #111827;
+  --cs-surface-dim: #070b14;
+  --cs-surface-container-lowest: #111827;
+  --cs-surface-container-low: #161f32;
+  --cs-surface-container: #1e293b;
+  --cs-surface-container-high: #273549;
+  --cs-surface-container-highest: #334155;
+  --cs-surface-variant: #1e293b;
+  --cs-inverse-surface: #f1f5f9;
+  --cs-inverse-on-surface: #0f172a;
+
+  /* Text & Borders */
+  --cs-on-background: #f1f5f9;
+  --cs-on-surface: #f1f5f9;
+  --cs-on-surface-variant: #94a3b8;
+  --cs-outline: #475569;
+  --cs-outline-variant: #243247;
+
+  /* Secondary & Tertiary */
+  --cs-secondary: #cbd5e1;
+  --cs-on-secondary: #0f172a;
+  --cs-secondary-container: #1e293b;
+  --cs-on-secondary-container: #cbd5e1;
+  --cs-secondary-fixed: #1e293b;
+  --cs-secondary-fixed-dim: #334155;
+  --cs-on-secondary-fixed: #f1f5f9;
+  --cs-on-secondary-fixed-variant: #cbd5e1;
+  --cs-tertiary: #93c5fd;
+  --cs-on-tertiary: #0f172a;
+  --cs-tertiary-container: #1e3a8a;
+  --cs-on-tertiary-container: #dbeafe;
+  --cs-tertiary-fixed: #1e3a8a;
+  --cs-tertiary-fixed-dim: #1d4ed8;
+  --cs-on-tertiary-fixed: #eff6ff;
+  --cs-on-tertiary-fixed-variant: #bfdbfe;
+
+  /* Semantic */
+  --cs-error: #f87171;
+  --cs-on-error: #ffffff;
+  --cs-error-container: #450a0a;
+  --cs-on-error-container: #fecaca;
+}

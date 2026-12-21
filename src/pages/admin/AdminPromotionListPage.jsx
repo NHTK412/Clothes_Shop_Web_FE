@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal, Select, Spin, Switch, notification } from 'antd';
 import ConfirmModal from '../../components/admin/ConfirmModal';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import ProductsService from '../../services/ProductsService';
 import PromotionService from '../../services/PromotionService';
 
@@ -265,104 +266,107 @@ const AdminPromotionListPage = () => {
   const totalItems = pagination?.totalItems ?? promotions.length;
 
   return (
-    <main className="min-h-screen bg-surface pt-16">
-      <div className="mx-auto max-w-[1280px] space-y-lg p-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
           title="Quản lý khuyến mãi"
           subtitle="Tạo chương trình giảm giá và áp dụng cho các sản phẩm theo thời gian."
-          actions={<button
-            type="button"
-            onClick={openCreateForm}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary transition hover:bg-primary-container"
-          >
-            <span className="material-symbols-outlined text-[20px]">add</span>
-            Thêm khuyến mãi
-          </button>}
+          actions={
+            <button
+              type="button"
+              onClick={openCreateForm}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
+            >
+              <span className="material-symbols-outlined text-[18px]">add</span>
+              Thêm khuyến mãi
+            </button>
+          }
         />
 
-        <div className="grid gap-md sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             { label: 'Tổng khuyến mãi', value: totalItems, icon: 'sell' },
-            { label: 'Đang diễn ra (trang này)', value: summary.active, icon: 'campaign' },
-            { label: 'Sắp diễn ra (trang này)', value: summary.upcoming, icon: 'schedule' },
-            { label: 'Đã tắt / hết hạn (trang này)', value: summary.disabled + summary.expired, icon: 'event_busy' },
+            { label: 'Đang diễn ra', value: summary.active, icon: 'campaign' },
+            { label: 'Sắp diễn ra', value: summary.upcoming, icon: 'schedule' },
+            { label: 'Đã tắt / hết hạn', value: summary.disabled + summary.expired, icon: 'event_busy' },
           ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-outline-variant bg-white p-md">
-              <div className="mb-sm flex items-center justify-between">
-                <p className="text-sm text-on-surface-variant">{item.label}</p>
-                <span className="material-symbols-outlined text-primary">{item.icon}</span>
+            <div key={item.label} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <p className="text-xs font-medium text-on-surface-variant">{item.label}</p>
+                <span className="material-symbols-outlined text-[20px] text-primary">{item.icon}</span>
               </div>
-              <p className="text-2xl font-semibold text-on-surface">{item.value}</p>
+              <p className="text-2xl font-semibold tabular-nums text-on-surface">{item.value}</p>
             </div>
           ))}
         </div>
 
-        <section className="overflow-hidden rounded-xl border border-outline-variant bg-white">
-          <div className="flex flex-col gap-3 border-b border-outline-variant p-md xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-wrap gap-2">
-              <select
-                value={filters.status}
-                onChange={(event) => {
-                  setPage(1);
-                  setFilters((previous) => ({ ...previous, status: event.target.value }));
-                }}
-                className="rounded-lg border border-outline-variant bg-white px-sm py-2 text-sm outline-none"
-              >
-                <option value="">Tất cả thời gian</option>
-                <option value="upcoming">Sắp diễn ra</option>
-                <option value="active">Đang diễn ra</option>
-                <option value="expired">Đã hết hạn</option>
-              </select>
-              <select
-                value={filters.is_active}
-                onChange={(event) => {
-                  setPage(1);
-                  setFilters((previous) => ({ ...previous, is_active: event.target.value }));
-                }}
-                className="rounded-lg border border-outline-variant bg-white px-sm py-2 text-sm outline-none"
-              >
-                <option value="">Tất cả trạng thái</option>
-                <option value="true">Đang bật</option>
-                <option value="false">Đã tắt</option>
-              </select>
-            </div>
+        <section className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-outline-variant px-4 py-3">
+            <select
+              value={filters.status}
+              onChange={(event) => {
+                setPage(1);
+                setFilters((previous) => ({ ...previous, status: event.target.value }));
+              }}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="">Tất cả thời gian</option>
+              <option value="upcoming">Sắp diễn ra</option>
+              <option value="active">Đang diễn ra</option>
+              <option value="expired">Đã hết hạn</option>
+            </select>
+            <select
+              value={filters.is_active}
+              onChange={(event) => {
+                setPage(1);
+                setFilters((previous) => ({ ...previous, is_active: event.target.value }));
+              }}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="">Tất cả trạng thái</option>
+              <option value="true">Đang bật</option>
+              <option value="false">Đã tắt</option>
+            </select>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-left">
-              <thead className="bg-surface-container-low">
-                <tr className="text-xs uppercase tracking-wider text-on-surface-variant">
-                  <th className="px-md py-sm">Chương trình</th>
-                  <th className="px-md py-sm">Mức giảm</th>
-                  <th className="px-md py-sm">Thời gian</th>
-                  <th className="px-md py-sm">Sản phẩm</th>
-                  <th className="px-md py-sm">Trạng thái</th>
-                  <th className="px-md py-sm text-right">Thao tác</th>
+            <table className="w-full min-w-[980px] text-left text-sm">
+              <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                <tr>
+                  <th className="w-[26%] px-4 py-3">Chương trình</th>
+                  <th className="w-[10%] px-4 py-3 text-right">Mức giảm</th>
+                  <th className="w-[15%] px-4 py-3">Bắt đầu</th>
+                  <th className="w-[15%] px-4 py-3">Kết thúc</th>
+                  <th className="w-[16%] px-4 py-3">Sản phẩm</th>
+                  <th className="w-[12%] px-4 py-3">Trạng thái</th>
+                  <th className="w-[6%] px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant">
                 {loading ? (
-                  <tr><td colSpan="6" className="px-md py-xl text-center"><Spin /></td></tr>
+                  <tr><td colSpan="7" className="px-4 py-10 text-center"><Spin /></td></tr>
                 ) : promotions.length === 0 ? (
-                  <tr><td colSpan="6" className="px-md py-xl text-center text-on-surface-variant">Không có khuyến mãi phù hợp.</td></tr>
+                  <tr><td colSpan="7" className="px-4 py-10 text-center text-on-surface-variant">Không có khuyến mãi phù hợp.</td></tr>
                 ) : promotions.map((promotion) => {
                   const status = getPromotionStatus(promotion);
                   return (
-                    <tr key={promotion.id} className="hover:bg-surface-container-low/50">
-                      <td className="px-md py-md">
-                        <p className="font-semibold text-on-surface">{promotion.name}</p>
-                        <p className="mt-1 max-w-xs truncate text-sm text-on-surface-variant">{promotion.description || 'Không có mô tả'}</p>
+                    <tr key={promotion.id} className="transition-colors hover:bg-surface-container-low/70">
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-on-surface">{promotion.name}</p>
+                        <p className="mt-0.5 max-w-xs truncate text-xs text-on-surface-variant">{promotion.description || '—'}</p>
                       </td>
-                      <td className="px-md py-md font-semibold text-error">
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-error">
                         {promotion.discount_type === 'percentage'
-                          ? `${Number(promotion.discount_amount)}%`
-                          : formatMoney(promotion.discount_amount)}
+                          ? `-${Number(promotion.discount_amount)}%`
+                          : `-${formatMoney(promotion.discount_amount)}`}
                       </td>
-                      <td className="px-md py-md text-sm">
-                        <p>{formatDateTime(promotion.start_date)}</p>
-                        <p className="mt-1 text-on-surface-variant">đến {formatDateTime(promotion.end_date)}</p>
+                      <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-on-surface">
+                        {formatDateTime(promotion.start_date)}
                       </td>
-                      <td className="px-md py-md">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-on-surface-variant">
+                        {formatDateTime(promotion.end_date)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3">
                         <div className="flex items-center">
                           {(promotion.products || []).slice(0, 3).map((product, index) => (
                             <img
@@ -370,34 +374,35 @@ const AdminPromotionListPage = () => {
                               src={product.image}
                               alt={product.name}
                               title={product.name}
-                              className={`h-9 w-9 rounded-full border-2 border-white object-cover ${index > 0 ? '-ml-2' : ''}`}
+                              className={`h-8 w-8 rounded-full border-2 border-surface-container-lowest object-cover ${index > 0 ? '-ml-2' : ''}`}
                             />
                           ))}
-                          <span className="ml-2 text-sm text-on-surface-variant">{promotion.products?.length ?? 0} sản phẩm</span>
+                          <span className="ml-2 text-xs text-on-surface-variant">{promotion.products?.length ?? 0} SP</span>
                         </div>
                       </td>
-                      <td className="px-md py-md">
-                        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${status.classes}`}>{status.label}</span>
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${status.classes}`}>{status.label}</span>
                       </td>
-                      <td className="px-md py-md">
-                        <div className="flex justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => openEditForm(promotion)}
-                            className="rounded-lg border border-outline-variant px-sm py-2 text-sm text-on-surface hover:bg-surface-container"
-                          >
-                            Chỉnh sửa
-                          </button>
-                          {promotion.is_active && (
-                            <button
-                              type="button"
-                              onClick={() => setDeactivateTarget(promotion)}
-                              className="rounded-lg border border-error/50 px-sm py-2 text-sm text-error hover:bg-error-container/20"
-                            >
-                              Tắt
-                            </button>
-                          )}
-                        </div>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                        <ActionMenu
+                          items={[
+                            {
+                              key: 'edit',
+                              label: 'Chỉnh sửa',
+                              icon: 'edit',
+                              onClick: () => openEditForm(promotion),
+                            },
+                            promotion.is_active
+                              ? {
+                                  key: 'disable',
+                                  label: 'Tắt khuyến mãi',
+                                  icon: 'pause_circle',
+                                  danger: true,
+                                  onClick: () => setDeactivateTarget(promotion),
+                                }
+                              : null,
+                          ]}
+                        />
                       </td>
                     </tr>
                   );

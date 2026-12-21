@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import PageHeader from '../../components/admin/PageHeader';
+import { useTheme } from '../../context/ThemeContext';
 
 const AdminSettingsPage = () => {
+  const { isDark, toggleTheme } = useTheme();
   const [settings, setSettings] = useState({
     storeName: 'Clothes Shop',
     storeEmail: 'contact@clothesshop.com',
@@ -56,7 +58,27 @@ const AdminSettingsPage = () => {
     <main className="pt-16 min-h-screen bg-surface">
       <div className="max-w-[1280px] mx-auto p-gutter space-y-lg">
             {/* Page Header */}
-            <PageHeader title="Cài đặt" subtitle="Quản lý cấu hình cửa hàng" />
+            <PageHeader title="Cài đặt" subtitle="Quản lý cấu hình cửa hàng và giao diện hệ thống." />
+
+            {/* Appearance / Theme */}
+            <div className="flex flex-col justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-5 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-base font-semibold text-on-surface">Giao diện hiển thị (Dark Mode)</h3>
+                <p className="mt-0.5 text-xs text-on-surface-variant">
+                  Chuyển đổi giữa chế độ Sáng và Tối. Toàn bộ bảng màu được quản lý tập trung tại <code>src/styles/theme.css</code>.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-3.5 text-xs font-medium text-on-surface transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  {isDark ? 'light_mode' : 'dark_mode'}
+                </span>
+                <span>{isDark ? 'Đang bật chế độ Tối' : 'Đang bật chế độ Sáng'}</span>
+              </button>
+            </div>
 
             {/* Settings Container */}
             <div className="space-y-lg">

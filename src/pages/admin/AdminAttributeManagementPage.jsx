@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal, Spin, Switch, notification } from 'antd';
 import ConfirmModal from '../../components/admin/ConfirmModal';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import AttributeService from '../../services/AttributeService';
 
 const EMPTY_TYPE_FORM = { id: null, name: '', display_name: '' };
@@ -349,39 +350,40 @@ const AdminAttributeManagementPage = () => {
   };
 
   return (
-    <main className="min-h-screen bg-surface pt-16">
-      <div className="mx-auto max-w-[1280px] space-y-lg p-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
-          eyebrow="Sản phẩm & biến thể"
           title="Thuộc tính sản phẩm"
           subtitle="Quản lý các thuộc tính như màu sắc, kích cỡ và giá trị dùng cho biến thể."
-          actions={<button
-            type="button"
-            onClick={openCreateType}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary hover:bg-primary-container"
-          >
-            <span className="material-symbols-outlined text-[20px]">add</span>
-            Thêm thuộc tính
-          </button>}
+          actions={
+            <button
+              type="button"
+              onClick={openCreateType}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
+            >
+              <span className="material-symbols-outlined text-[18px]">add</span>
+              Thêm thuộc tính
+            </button>
+          }
         />
 
-        <section className="grid gap-md sm:grid-cols-3">
+        <section className="grid gap-4 sm:grid-cols-3">
           {[
             ['Loại thuộc tính', attributes.length, 'tune'],
             ['Tổng giá trị', totalValues, 'list_alt'],
             ['Đang chọn', selectedAttribute?.display_name || 'Chưa chọn', 'ads_click'],
           ].map(([label, value, icon]) => (
-            <div key={label} className="rounded-xl border border-outline-variant bg-white p-md">
+            <div key={label} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-on-surface-variant">{label}</p>
-                <span className="material-symbols-outlined text-primary">{icon}</span>
+                <p className="text-xs font-medium text-on-surface-variant">{label}</p>
+                <span className="material-symbols-outlined text-[20px] text-primary">{icon}</span>
               </div>
-              <p className="mt-sm truncate text-xl font-semibold text-on-surface">{value}</p>
+              <p className="mt-2 truncate text-xl font-semibold text-on-surface">{value}</p>
             </div>
           ))}
         </section>
 
-        <section className="grid min-h-[560px] overflow-hidden rounded-xl border border-outline-variant bg-white md:grid-cols-[260px_1fr] lg:grid-cols-[330px_1fr]">
+        <section className="grid min-h-[540px] rounded-xl border border-outline-variant bg-surface-container-lowest md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
           <aside className="border-b border-outline-variant md:border-b-0 md:border-r">
             <div className="border-b border-outline-variant p-md">
               <div className="relative">
@@ -451,19 +453,19 @@ const AdminAttributeManagementPage = () => {
                       {selectedValues.length} giá trị · Cập nhật {formatDate(selectedAttribute.updated_at)}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={openEditType} className="rounded-lg border border-outline-variant px-sm py-2 text-sm font-medium hover:bg-surface-container">
-                      Chỉnh sửa
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" onClick={openEditType} className="h-8 rounded-lg border border-outline-variant px-3 text-xs font-medium text-on-surface hover:bg-surface-container">
+                      Sửa thuộc tính
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeleteTarget({ kind: 'type', item: selectedAttribute })}
-                      className="rounded-lg border border-error/40 px-sm py-2 text-sm font-medium text-error hover:bg-error-container/30"
+                      className="h-8 rounded-lg border border-error/40 px-3 text-xs font-medium text-error hover:bg-error-container/30"
                     >
-                      Xóa thuộc tính
+                      Xóa
                     </button>
-                    <button type="button" onClick={openCreateValue} className="inline-flex items-center gap-1 rounded-lg bg-primary px-sm py-2 text-sm font-medium text-on-primary hover:bg-primary-container">
-                      <span className="material-symbols-outlined text-[18px]">add</span>
+                    <button type="button" onClick={openCreateValue} className="inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-medium text-on-primary hover:bg-primary-container">
+                      <span className="material-symbols-outlined text-[16px]">add</span>
                       Thêm giá trị
                     </button>
                   </div>
@@ -508,11 +510,24 @@ const AdminAttributeManagementPage = () => {
                               {item.meta_data ? JSON.stringify(item.meta_data) : '—'}
                             </td>
                             <td className="px-md py-sm text-sm text-on-surface-variant">{formatDate(item.updated_at)}</td>
-                            <td className="px-md py-sm">
-                              <div className="flex justify-end gap-2">
-                                <button type="button" onClick={() => openEditValue(item)} className="rounded-lg border border-outline-variant px-3 py-1.5 text-sm hover:bg-surface-container">Sửa</button>
-                                <button type="button" onClick={() => setDeleteTarget({ kind: 'value', item })} className="rounded-lg border border-error/40 px-3 py-1.5 text-sm text-error hover:bg-error-container/30">Xóa</button>
-                              </div>
+                            <td className="whitespace-nowrap px-4 py-3 text-right">
+                              <ActionMenu
+                                items={[
+                                  {
+                                    key: 'edit',
+                                    label: 'Chỉnh sửa',
+                                    icon: 'edit',
+                                    onClick: () => openEditValue(item),
+                                  },
+                                  {
+                                    key: 'delete',
+                                    label: 'Xóa giá trị',
+                                    icon: 'delete',
+                                    danger: true,
+                                    onClick: () => setDeleteTarget({ kind: 'value', item }),
+                                  },
+                                ]}
+                              />
                             </td>
                           </tr>
                         );

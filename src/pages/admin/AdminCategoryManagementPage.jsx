@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal, Spin, Upload, notification } from 'antd';
 import ConfirmModal from '../../components/admin/ConfirmModal';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import CategoryService from '../../services/CategoryService';
 import UploadService from '../../services/UploadService';
 
@@ -260,68 +261,68 @@ const AdminCategoryManagementPage = () => {
     : 0;
 
   return (
-    <main className="min-h-screen bg-surface pt-16">
-      <div className="mx-auto max-w-[1280px] space-y-lg p-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
-          eyebrow="Sản phẩm & nội dung"
           title="Quản lý danh mục"
           subtitle="Sắp xếp danh mục cha, danh mục con và hình ảnh hiển thị trên cửa hàng."
           actions={
-            <div className='flex flex-row gap-5'>
-              <button
-                type="button"
-                onClick={openCreateForm}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary transition hover:bg-primary-container"
-              >
-                <span className="material-symbols-outlined text-[20px]">add</span>
-                Thêm danh mục
-              </button>
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={loadCategories}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-sm font-medium text-on-primary transition hover:bg-primary-container"
+                title="Làm mới"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[18px]">refresh</span>
+              </button>
+              <button
+                type="button"
+                onClick={openCreateForm}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
+              >
+                <span className="material-symbols-outlined text-[18px]">add</span>
+                Thêm danh mục
               </button>
             </div>
           }
         />
 
-        <section className="grid gap-md sm:grid-cols-3">
+        <section className="grid gap-4 sm:grid-cols-3">
           {[
             ['Tổng danh mục', categories.length, 'category'],
             ['Danh mục gốc', rootCount, 'account_tree'],
             ['Danh mục con', categories.length - rootCount, 'subdirectory_arrow_right'],
           ].map(([label, value, icon]) => (
-            <div key={label} className="rounded-xl border border-outline-variant bg-white p-md">
+            <div key={label} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-on-surface-variant">{label}</p>
-                <span className="material-symbols-outlined text-primary">{icon}</span>
+                <p className="text-xs font-medium text-on-surface-variant">{label}</p>
+                <span className="material-symbols-outlined text-[20px] text-primary">{icon}</span>
               </div>
-              <p className="mt-sm text-2xl font-semibold text-on-surface">{value}</p>
+              <p className="mt-2 text-2xl font-semibold tabular-nums text-on-surface">{value}</p>
             </div>
           ))}
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-outline-variant bg-white">
+        <section className="rounded-xl border border-outline-variant bg-surface-container-lowest">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left">
-              <thead className="bg-surface-container-low">
-                <tr className="text-xs uppercase tracking-wider text-on-surface-variant">
-                  <th className="px-md py-sm">Danh mục</th>
-                  <th className="px-md py-sm">Danh mục cha</th>
-                  <th className="px-md py-sm">Danh mục con</th>
-                  <th className="px-md py-sm">Cập nhật</th>
-                  <th className="px-md py-sm text-right">Thao tác</th>
+            <table className="w-full min-w-[820px] text-left text-sm">
+              <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                <tr>
+                  <th className="w-[38%] px-4 py-3">Danh mục</th>
+                  <th className="w-[22%] px-4 py-3">Danh mục cha</th>
+                  <th className="w-[14%] px-4 py-3 text-right">Danh mục con</th>
+                  <th className="w-[16%] px-4 py-3">Cập nhật</th>
+                  <th className="w-[10%] px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant">
                 {loading ? (
-                  <tr><td colSpan="5" className="px-md py-xl text-center"><Spin /></td></tr>
+                  <tr><td colSpan="5" className="px-4 py-10 text-center"><Spin /></td></tr>
                 ) : visibleCategories.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="px-md py-xl text-center text-on-surface-variant">
+                    <td colSpan="5" className="px-4 py-10 text-center text-on-surface-variant">
                       <span className="material-symbols-outlined mb-2 block text-4xl text-outline">category</span>
                       {search ? 'Không tìm thấy danh mục phù hợp.' : 'Chưa có danh mục nào.'}
                     </td>
@@ -334,46 +335,55 @@ const AdminCategoryManagementPage = () => {
                   const updatedAt = new Date(category.updated_at);
 
                   return (
-                    <tr key={category.id} className="hover:bg-surface-container-low/50">
-                      <td className="px-md py-sm">
+                    <tr key={category.id} className="transition-colors hover:bg-surface-container-low/70">
+                      <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           {category.image ? (
-                            <img src={category.image} alt="" className="h-12 w-12 rounded-lg border border-outline-variant object-cover" />
+                            <img src={category.image} alt="" className="h-11 w-11 rounded-lg border border-outline-variant object-cover" />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container text-outline">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface-container text-outline">
                               <span className="material-symbols-outlined">image</span>
                             </div>
                           )}
                           <div>
-                            <p className="font-semibold text-on-surface">{category.name}</p>
-                            <p className="mt-0.5 text-xs text-on-surface-variant">ID: {category.id}</p>
+                            <p className="font-medium text-on-surface">{category.name}</p>
+                            <p className="text-xs text-on-surface-variant">ID: {category.id}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-md py-sm">
+                      <td className="whitespace-nowrap px-4 py-3">
                         {parent ? (
-                          <span className="rounded-full bg-secondary-container px-2.5 py-1 text-xs font-medium text-on-secondary-container">
+                          <span className="rounded-full bg-secondary-container px-2.5 py-0.5 text-xs font-medium text-on-secondary-container">
                             {parent.name}
                           </span>
                         ) : (
-                          <span className="text-sm text-on-surface-variant">Danh mục gốc</span>
+                          <span className="text-xs text-on-surface-variant">Danh mục gốc</span>
                         )}
                       </td>
-                      <td className="px-md py-sm text-sm">{childCount}</td>
-                      <td className="px-md py-sm text-sm text-on-surface-variant">
+                      <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-on-surface">{childCount}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-on-surface-variant">
                         {Number.isNaN(updatedAt.getTime())
                           ? '—'
                           : new Intl.DateTimeFormat('vi-VN').format(updatedAt)}
                       </td>
-                      <td className="px-md py-sm">
-                        <div className="flex justify-end gap-2">
-                          <button type="button" onClick={() => openEditForm(category)} className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-sm py-2 text-sm hover:bg-surface-container">
-                            <span className="material-symbols-outlined text-[17px]">edit</span>Sửa
-                          </button>
-                          <button type="button" onClick={() => setDeleteTarget(category)} className="inline-flex items-center gap-1 rounded-lg border border-error/40 px-sm py-2 text-sm text-error hover:bg-error-container/30">
-                            <span className="material-symbols-outlined text-[17px]">delete</span>Xóa
-                          </button>
-                        </div>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                        <ActionMenu
+                          items={[
+                            {
+                              key: 'edit',
+                              label: 'Chỉnh sửa',
+                              icon: 'edit',
+                              onClick: () => openEditForm(category),
+                            },
+                            {
+                              key: 'delete',
+                              label: 'Xóa danh mục',
+                              icon: 'delete',
+                              danger: true,
+                              onClick: () => setDeleteTarget(category),
+                            },
+                          ]}
+                        />
                       </td>
                     </tr>
                   );

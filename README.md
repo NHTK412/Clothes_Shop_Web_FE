@@ -1,181 +1,131 @@
-# Clothes Shop Frontend
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/logo.svg" />
+    <img src="public/logo.svg" alt="Clothes Shop" width="76" />
+  </picture>
+</p>
 
-Giao diện web bán quần áo dành cho khách hàng và quản trị viên. Dự án được xây dựng bằng React, Vite và Tailwind CSS, kết nối với REST API để quản lý sản phẩm, giỏ hàng, đơn hàng, khách hàng và các chương trình khuyến mãi.
+<h3 align="center">Clothes Shop</h3>
 
-## Chức năng chính
+<p align="center">
+  Storefront and admin dashboard for Clothes Shop.
+  <br />
+  <a href="https://github.com/NHTK412/Clothes_Shop_Web">Backend API Repository &raquo;</a>
+</p>
 
-### Khách hàng
+<p align="center">
+  <a href="#getting-started">Getting Started</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#repository-structure">Structure</a> &middot;
+  <a href="#screenshots">Screenshots</a> &middot;
+  <a href="#deployment">Deployment</a> &middot;
+  <a href="README-VIE.md">Tiếng Việt</a>
+</p>
 
-- Đăng ký, đăng nhập bằng tài khoản hoặc Google.
-- Xem, tìm kiếm và lọc sản phẩm theo danh mục.
-- Xem chi tiết sản phẩm, biến thể, giá và khuyến mãi.
-- Quản lý giỏ hàng và sản phẩm yêu thích.
-- Đặt hàng, áp dụng voucher và thanh toán COD/VNPAY.
-- Theo dõi trạng thái đơn hàng và vận chuyển GHN.
-- Hủy đơn hàng, đánh giá sản phẩm sau khi hoàn thành.
-- Quản lý hồ sơ và địa chỉ nhận hàng.
+<p align="center">
+  <a href="https://github.com/NHTK412/Clothes_Shop_Web_FE/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/NHTK412/Clothes_Shop_Web_FE/ci.yml?branch=master&label=CI&style=flat-square" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/React-19-0F172A?style=flat-square" alt="React 19" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License" />
+  </a>
+</p>
 
-### Quản trị viên
+## Introduction
 
-- Xem dashboard và thống kê hoạt động cửa hàng.
-- Quản lý sản phẩm, biến thể, danh mục và thuộc tính.
-- Quản lý đơn hàng và theo dõi doanh thu.
-- Quản lý khách hàng.
-- Quản lý chương trình khuyến mãi và voucher.
-- Cấu hình thông tin cửa hàng.
+Single-page storefront and back-office UI built for the [Clothes Shop Laravel API](https://github.com/NHTK412/Clothes_Shop_Web). Covers product discovery with variant/attribute filtering, cart and voucher checkout (COD & VNPAY), GHN order tracking, Google OAuth2 sign-in, and role-gated store management under `/admin`.
 
-## Công nghệ sử dụng
+## Tech Stack
 
-- React 19
-- Vite 8
-- React Router 7
-- Tailwind CSS 4
-- Ant Design
-- Axios
-- Firebase Authentication
-- React Toastify
-- Lucide React, Iconify và Material Symbols
+- [React 19](https://react.dev) – UI library
+- [Vite 8](https://vite.dev) – dev server and bundler
+- [React Router 7](https://reactrouter.com) – client routing and role guards
+- [Tailwind CSS 4](https://tailwindcss.com) – design tokens and responsive layout
+- [Ant Design 6](https://ant.design) – admin tables, modals, and form controls
+- [Axios](https://axios-http.com) – API client with JWT Bearer interceptor
+- [Firebase Auth](https://firebase.google.com/docs/auth) – Google OAuth2 popup flow (`id_token` verified on backend)
 
-## Yêu cầu môi trường
+## Getting Started
 
-- Node.js `20.19+` hoặc `22.12+`
-- npm
-- Backend API của Clothes Shop đang hoạt động
-- Firebase project nếu sử dụng đăng nhập Google
+### Prerequisites
 
-## Cài đặt và chạy dự án
+- Node.js `20.19+` or `22.12+`
+- Running instance of [Clothes Shop API](https://github.com/NHTK412/Clothes_Shop_Web)
 
-### 1. Cài đặt dependencies
+### Local Development
 
 ```bash
 npm install
-```
-
-### 2. Cấu hình biến môi trường
-
-Tạo hoặc cập nhật file `.env` tại thư mục gốc:
-
-```env
-VITE_BACKEND_URL=http://127.0.0.1:8000/api
-
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_APP_ID=your_firebase_app_id
-```
-
-| Biến | Mô tả |
-| --- | --- |
-| `VITE_BACKEND_URL` | Base URL của backend API. Mặc định là `http://127.0.0.1:8000/api`. |
-| `VITE_FIREBASE_API_KEY` | API key của Firebase Web App. |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Authentication domain của Firebase. |
-| `VITE_FIREBASE_PROJECT_ID` | ID của Firebase project. |
-| `VITE_FIREBASE_APP_ID` | App ID của Firebase Web App. |
-
-> Các biến có tiền tố `VITE_` được đóng gói vào mã frontend. Không đặt private key hoặc secret của backend trong các biến này.
-
-### 3. Chạy môi trường phát triển
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-Vite sẽ hiển thị địa chỉ truy cập trong terminal, thường là `http://localhost:5173`.
+Open `http://localhost:5173`.
 
-## Các lệnh có sẵn
+Configure `.env` with your backend URL (Firebase keys are only needed if using Google sign-in):
 
-| Lệnh | Chức năng |
-| --- | --- |
-| `npm run dev` | Khởi động development server và HMR. |
-| `npm run build` | Tạo production build trong thư mục `dist/`. |
-| `npm run preview` | Chạy thử production build trên máy local. |
-| `npm run lint` | Kiểm tra mã nguồn bằng ESLint. |
-
-## Cấu trúc thư mục
-
-```text
-src/
-├── assets/          # Hình ảnh và tài nguyên tĩnh
-├── components/      # Component dùng lại cho customer và admin
-├── configs/         # Cấu hình Axios và Firebase
-├── constants/       # Hằng số dùng chung
-├── context/         # React context và state dùng chung
-├── layouts/         # Layout customer và admin
-├── pages/
-│   ├── admin/       # Các trang quản trị
-│   ├── auth/        # Đăng nhập, đăng ký và khôi phục mật khẩu
-│   └── customer/    # Các trang mua sắm
-├── router/          # Router và route guard
-├── services/        # Các module giao tiếp với backend API
-├── index.css        # Tailwind theme và style toàn cục
-└── main.jsx         # Điểm khởi tạo ứng dụng
+```env
+VITE_BACKEND_URL=http://127.0.0.1:8000/api
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_APP_ID=
 ```
 
-## Phân quyền và xác thực
+### With Docker
 
-- Access token được đọc từ cookie hoặc `localStorage`.
-- Axios tự động gắn header `Authorization: Bearer <token>` cho API cần xác thực.
-- Role được lưu bằng key `user_role` và gửi qua header `X-User-Role`.
-- Các role admin được hỗ trợ: `ROLE_ADMIN`, `ADMIN`, `SUPER_ADMIN`, `SUPERADMIN`.
-- Route guard tự chuyển hướng người dùng khi truy cập sai khu vực.
-
-## Route chính
-
-### Customer
-
-| Route | Nội dung |
-| --- | --- |
-| `/` | Trang chủ |
-| `/products` | Danh sách sản phẩm |
-| `/products/:id` | Chi tiết sản phẩm |
-| `/categories` | Danh mục |
-| `/cart` | Giỏ hàng |
-| `/checkout` | Thanh toán |
-| `/orders` | Danh sách đơn hàng |
-| `/orders/:id` | Chi tiết đơn hàng |
-| `/favorites` | Sản phẩm yêu thích |
-| `/profile` | Hồ sơ khách hàng |
-
-### Admin
-
-| Route | Nội dung |
-| --- | --- |
-| `/admin` | Dashboard |
-| `/admin/products` | Quản lý sản phẩm |
-| `/admin/categories` | Quản lý danh mục |
-| `/admin/attributes` | Quản lý thuộc tính |
-| `/admin/orders` | Quản lý đơn hàng |
-| `/admin/customers` | Quản lý khách hàng |
-| `/admin/promotions` | Quản lý khuyến mãi |
-| `/admin/vouchers` | Quản lý voucher |
-| `/admin/settings` | Cài đặt cửa hàng |
-
-## Trạng thái đơn hàng
-
-Frontend sử dụng các trạng thái đơn hàng sau:
-
-```text
-PENDING_PAYMENT
-CONFIRMED
-SHIPPING
-COMPLETED
-CANCELLED
-RETURNED
+```bash
+docker compose up --build
 ```
 
-Backend cần trả về và nhận bộ giá trị này để bộ lọc, badge và luồng xử lý đơn hàng hoạt động đồng nhất.
+Builds the production bundle in a Node 22 stage and serves `dist/` via Nginx on `http://localhost:5173` with SPA fallback routing, gzip, and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
 
-## Build và triển khai
+## Scripts
 
-Tạo bản production:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Build production assets into `dist/` |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint across `src/` |
+
+## Repository Structure
+
+| Path | Contents |
+| --- | --- |
+| `public/` | `logo.svg` (freestanding CS monogram) and `favicon.svg` |
+| `src/components/client` | Storefront header, footer, and address modal |
+| `src/components/admin` | Admin sidebar, metrics, charts, product/order tables, modals |
+| `src/configs` | Axios JWT instance and Firebase initialization |
+| `src/layouts` | `ClientLayout` and responsive `AdminLayout` shells |
+| `src/pages/customer` | Home, catalog, product detail, cart, checkout, orders, wishlist, profile |
+| `src/pages/admin` | Dashboard, products, categories, attributes, orders, customers, promotions, vouchers |
+| `src/pages/auth` | Login, register, forgot/reset password |
+| `src/router` | `PublicRouter`, `CustomerRouter`, and `AdminRouter` route guards |
+| `src/services` | REST client modules mapped to backend endpoints |
+
+## Screenshots
+
+| Storefront Home | Product Catalog & Filters |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Storefront Home" width="100%" /> | <img src="docs/screenshots/products.png" alt="Product Catalog" width="100%" /> |
+| **Product Detail & Variants** | **Admin Product Management** |
+| <img src="docs/screenshots/product-detail.png" alt="Product Detail" width="100%" /> | <img src="docs/screenshots/admin.png" alt="Admin Product Management" width="100%" /> |
+
+## Deployment
 
 ```bash
 npm run build
 ```
 
-Nội dung triển khai nằm trong thư mục `dist/`. Khi deploy, cần:
+Deploy `dist/` to Vercel, Netlify, or Nginx with:
 
-- Cấu hình đúng các biến môi trường trước khi build.
-- Cho phép frontend gọi tới backend API bằng CORS.
-- Cấu hình web server fallback mọi route SPA về `index.html`.
-- Cấu hình domain được phép trong Firebase Authentication nếu dùng đăng nhập Google.
+1. `VITE_BACKEND_URL` set at build time (Vite inlines `VITE_*` variables into the bundle).
+2. SPA fallback rewriting all unknown routes to `index.html`.
+3. Backend CORS configured for the frontend origin, plus the origin added to Firebase Authorized Domains if using Google login.
+
+## License
+
+[MIT](LICENSE)
