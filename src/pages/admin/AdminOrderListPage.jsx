@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import OrderService from '../../services/OrderService';
 import {
   normalizeOrderStatus,
@@ -42,6 +43,7 @@ const getOrderStatusClasses = (status) => {
 };
 
 const AdminOrderListPage = () => {
+  const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -202,186 +204,173 @@ const AdminOrderListPage = () => {
   };
 
   return (
-    <main className="pt-16 min-h-screen bg-surface">
-      <div className="p-lg max-w-[1280px] mx-auto w-full space-y-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
           title="Quản lý đơn hàng"
           subtitle="Theo dõi đơn hàng, trạng thái thanh toán và doanh thu từ khách hàng."
-          actions={<button
-            onClick={() => fetchOrders(1, perPage, statusFilter, searchQuery)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary transition hover:bg-primary-container"
-          >
-            <span className="material-symbols-outlined">refresh</span>
-            Làm mới
-          </button>}
+          actions={
+            <button
+              onClick={() => fetchOrders(1, perPage, statusFilter, searchQuery)}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
+            >
+              <span className="material-symbols-outlined text-[18px]">refresh</span>
+              Làm mới
+            </button>
+          }
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-gutter">
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-            <p className="text-label-sm text-secondary">Tổng đơn hàng</p>
-            <h3 className="text-headline-md font-headline-md mt-1">{pagination?.total ?? orders.length}</h3>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <p className="text-xs font-medium text-on-surface-variant">Tổng đơn hàng</p>
+            <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{pagination?.total ?? orders.length}</h3>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-            <p className="text-label-sm text-secondary">Chờ thanh toán</p>
-            <h3 className="text-headline-md font-headline-md mt-1">{counts.pendingPayment}</h3>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <p className="text-xs font-medium text-on-surface-variant">Chờ thanh toán</p>
+            <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{counts.pendingPayment}</h3>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-            <p className="text-label-sm text-secondary">Đã xác nhận</p>
-            <h3 className="text-headline-md font-headline-md mt-1">{counts.confirmed}</h3>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <p className="text-xs font-medium text-on-surface-variant">Đã xác nhận</p>
+            <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{counts.confirmed}</h3>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-            <p className="text-label-sm text-secondary">Đang giao</p>
-            <h3 className="text-headline-md font-headline-md mt-1">{counts.shipping}</h3>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <p className="text-xs font-medium text-on-surface-variant">Đang giao</p>
+            <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{counts.shipping}</h3>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-            <p className="text-label-sm text-secondary">Doanh thu</p>
-            <h3 className="text-headline-md font-headline-md mt-1">{formatMoney(globalRevenue)}</h3>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <p className="text-xs font-medium text-on-surface-variant">Doanh thu</p>
+            <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{formatMoney(globalRevenue)}</h3>
           </div>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-          <div className="p-md border-b border-outline-variant flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-2">
-              {ORDER_STATUS_OPTIONS.map((item) => (
-                <button
-                  key={item.value}
-                  onClick={() => handleStatusChange(item.value)}
-                  className={`px-md py-2 rounded-lg text-label-sm transition-all ${statusFilter === item.value
-                      ? 'bg-primary text-on-primary'
-                      : 'border border-outline-variant hover:bg-surface-container-low text-on-surface-variant'
-                    }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {/* <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                    <input
-                      value={searchQuery}
-                      onChange={(event) => setSearchQuery(event.target.value)}
-                      placeholder="Tìm tên khách hàng hoặc email"
-                      className="w-full md:w-72 bg-surface-container border-none rounded-lg py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary"
-                    />
-                  </div>
-                  <button type="submit" className="px-md py-2 bg-primary text-on-primary rounded-lg text-label-sm">
-                    Tìm
-                  </button>
-                </form> */}
+        <div className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+          <div className="flex flex-wrap items-center gap-2 border-b border-outline-variant px-4 py-3">
+            {ORDER_STATUS_OPTIONS.map((item) => (
+              <button
+                key={item.value}
+                onClick={() => handleStatusChange(item.value)}
+                className={`h-8 rounded-lg px-3 text-xs font-medium transition-colors ${
+                  statusFilter === item.value
+                    ? 'bg-primary text-on-primary'
+                    : 'border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary/40 hover:text-on-surface'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead className="bg-surface-bright border-b border-outline-variant">
+            <table className="w-full min-w-[980px] text-left text-sm">
+              <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                 <tr>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('order_code')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Mã đơn
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'order_code' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('customer')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Khách hàng
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'customer' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('created_at')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Ngày đặt
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'created_at' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => handleSort('total')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Tổng tiền
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'total' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('status')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Trạng thái
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'status' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider text-right">Hành động</th>
+                  <th className="px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant">
                 {loading ? (
                   <tr>
-                    <td colSpan="6" className="px-md py-8 text-center text-on-surface-variant">Đang tải đơn hàng...</td>
+                    <td colSpan="7" className="px-4 py-8 text-center text-on-surface-variant">Đang tải đơn hàng...</td>
                   </tr>
                 ) : error ? (
                   <tr>
-                    <td colSpan="6" className="px-md py-8 text-center text-error">{error}</td>
+                    <td colSpan="7" className="px-4 py-8 text-center text-error">{error}</td>
                   </tr>
                 ) : filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="px-md py-8 text-center text-on-surface-variant">Không có đơn hàng nào phù hợp.</td>
+                    <td colSpan="7" className="px-4 py-8 text-center text-on-surface-variant">Không có đơn hàng nào phù hợp.</td>
                   </tr>
                 ) : (
                   sortedOrders.map((order) => (
-                    <tr key={order.id} className="hover:bg-surface-container transition-colors">
-                      <td className="px-md py-4 font-label-md text-primary font-bold">{orderCode(order)}</td>
-                      <td className="px-md py-4">
-                        <div>
-                          <p className="font-body-md font-medium">{customerDisplayName(order)}</p>
-                          <p className="text-label-sm text-secondary">{customerEmail(order)}</p>
-                        </div>
-                      </td>
-                      <td className="px-md py-4 text-body-md">{formatDate(order.created_at ?? order.createdAt ?? order.created)}</td>
-                      <td className="px-md py-4 text-body-md font-bold">{formatMoney(order.final_price ?? order.total_price ?? 0)}</td>
-                      <td className="px-md py-4">
-                        <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-bold ${getOrderStatusClasses(order.status)}`}>
+                    <tr key={order.id} className="transition-colors hover:bg-surface-container-low/70">
+                      <td className="whitespace-nowrap px-4 py-3 font-semibold text-primary">{orderCode(order)}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-medium text-on-surface">{customerDisplayName(order)}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-xs text-on-surface-variant">{customerEmail(order) || '—'}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-on-surface-variant">{formatDate(order.created_at ?? order.createdAt ?? order.created)}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-on-surface">{formatMoney(order.final_price ?? order.total_price ?? 0)}</td>
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getOrderStatusClasses(order.status)}`}>
                           {getOrderStatusLabel(order.status)}
                         </span>
                       </td>
-                      <td className="px-md py-4 text-right">
-                        <div className="flex justify-end gap-2">
-                          <Link to={`/admin/orders/${order.id}`}>
-                            <button className="p-2 text-outline hover:text-primary transition-colors">
-                              <span className="material-symbols-outlined">visibility</span>
-                            </button>
-                          </Link>
-                          <Link to={order.user_id ? `/admin/customers/${order.user_id}` : '/admin/customers'}>
-                            <button className="p-2 text-outline hover:text-primary transition-colors">
-                              <span className="material-symbols-outlined">person</span>
-                            </button>
-                          </Link>
-                        </div>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                        <ActionMenu
+                          items={[
+                            {
+                              key: 'detail',
+                              label: 'Xem đơn hàng',
+                              icon: 'visibility',
+                              onClick: () => navigate(`/admin/orders/${order.id}`),
+                            },
+                            {
+                              key: 'customer',
+                              label: 'Xem khách hàng',
+                              icon: 'person',
+                              onClick: () => navigate(order.user_id ? `/admin/customers/${order.user_id}` : '/admin/customers'),
+                            },
+                          ]}
+                        />
                       </td>
                     </tr>
                   ))

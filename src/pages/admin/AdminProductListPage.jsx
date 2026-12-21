@@ -226,11 +226,11 @@ const AdminProductListPage = () => {
 
   return (
     <>
-      <main className="pt-16 min-h-screen bg-surface">
-        <div className="p-lg max-w-[1280px] mx-auto w-full">
+      <main className="min-h-screen bg-surface pt-14">
+        <div className="mx-auto w-full space-y-5">
           {/* Error Alert */}
           {error && (
-            <div className="mb-md p-md bg-error-container text-on-error-container rounded-lg text-body-sm">
+            <div className="rounded-lg bg-error-container px-4 py-3 text-xs text-on-error-container">
               {error}
               <button
                 onClick={() => setError(null)}
@@ -244,19 +244,17 @@ const AdminProductListPage = () => {
           <PageHeader
             title="Quản lý sản phẩm"
             subtitle={`${products.length} sản phẩm đang hiển thị trong danh sách.`}
-            actions={<button
-              onClick={handleAddProduct}
-              disabled={isLoading}
-              className="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-lg py-sm rounded-lg flex items-center justify-center transition-all duration-200 disabled:opacity-50"
-            >
-              <span className="material-symbols-outlined mr-xs text-[20px]">add</span>
-              Thêm sản phẩm
-            </button>}
+            actions={
+              <button
+                onClick={handleAddProduct}
+                disabled={isLoading}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container disabled:opacity-50"
+              >
+                <span className="material-symbols-outlined text-[18px]">add</span>
+                Thêm sản phẩm
+              </button>
+            }
           />
-
-          <br />
-          <br />
-
 
           {/* Filters Section */}
           <ProductFilters filters={filters} setFilters={setFilters} categories={categories} />

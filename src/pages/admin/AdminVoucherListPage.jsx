@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, Spin, Switch, notification } from 'antd';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import VoucherService from '../../services/VoucherService';
 
 const EMPTY_FORM = {
@@ -244,108 +245,102 @@ const AdminVoucherListPage = () => {
   const totalItems = pagination?.totalItems ?? vouchers.length;
 
   return (
-    <main className="min-h-screen bg-surface pt-16">
-      <div className="mx-auto max-w-[1280px] space-y-lg p-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
           title="Quản lý voucher"
           subtitle="Quản lý mã giảm giá cho đơn hàng và phí vận chuyển."
-          actions={<button
-            type="button"
-            onClick={openCreateForm}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary transition hover:bg-primary-container"
-          >
-            <span className="material-symbols-outlined text-[20px]">add</span>
-            Thêm voucher
-          </button>}
+          actions={
+            <button
+              type="button"
+              onClick={openCreateForm}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
+            >
+              <span className="material-symbols-outlined text-[18px]">add</span>
+              Thêm voucher
+            </button>
+          }
         />
 
-        <div className="grid gap-md sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             { label: 'Tổng voucher', value: totalItems, icon: 'confirmation_number' },
-            { label: 'Còn hiệu lực (trang này)', value: summary.valid, icon: 'verified' },
-            { label: 'Voucher đơn hàng (trang này)', value: summary.order, icon: 'shopping_bag' },
-            {
-              label: 'Đã tắt / hết hạn (trang này)',
-              value: summary.disabled + summary.expired,
-              icon: 'event_busy',
-            },
+            { label: 'Còn hiệu lực', value: summary.valid, icon: 'verified' },
+            { label: 'Voucher đơn hàng', value: summary.order, icon: 'shopping_bag' },
+            { label: 'Đã tắt / hết hạn', value: summary.disabled + summary.expired, icon: 'event_busy' },
           ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-outline-variant bg-white p-md">
-              <div className="mb-sm flex items-center justify-between">
-                <p className="text-sm text-on-surface-variant">{item.label}</p>
-                <span className="material-symbols-outlined text-primary">{item.icon}</span>
+            <div key={item.label} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <p className="text-xs font-medium text-on-surface-variant">{item.label}</p>
+                <span className="material-symbols-outlined text-[20px] text-primary">{item.icon}</span>
               </div>
-              <p className="text-2xl font-semibold text-on-surface">{item.value}</p>
+              <p className="text-2xl font-semibold tabular-nums text-on-surface">{item.value}</p>
             </div>
           ))}
         </div>
 
-        <section className="overflow-hidden rounded-xl border border-outline-variant bg-white">
-          <div className="flex flex-col gap-3 border-b border-outline-variant p-md xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-wrap gap-2">
-              <select
-                value={filters.discount_type}
-                onChange={(event) => {
-                  setPage(1);
-                  setFilters((previous) => ({
-                    ...previous,
-                    discount_type: event.target.value,
-                  }));
-                }}
-                className="rounded-lg border border-outline-variant bg-white px-sm py-2 text-sm outline-none"
-              >
-                <option value="">Tất cả loại</option>
-                <option value="ORDER">Giảm đơn hàng</option>
-                <option value="SHIPPING">Giảm phí vận chuyển</option>
-              </select>
-              <select
-                value={filters.status}
-                onChange={(event) => {
-                  setPage(1);
-                  setFilters((previous) => ({ ...previous, status: event.target.value }));
-                }}
-                className="rounded-lg border border-outline-variant bg-white px-sm py-2 text-sm outline-none"
-              >
-                <option value="">Tất cả thời hạn</option>
-                <option value="valid">Còn hiệu lực</option>
-                <option value="expired">Đã hết hạn</option>
-              </select>
-              <select
-                value={filters.is_active}
-                onChange={(event) => {
-                  setPage(1);
-                  setFilters((previous) => ({ ...previous, is_active: event.target.value }));
-                }}
-                className="rounded-lg border border-outline-variant bg-white px-sm py-2 text-sm outline-none"
-              >
-                <option value="">Tất cả trạng thái</option>
-                <option value="true">Đang bật</option>
-                <option value="false">Đã tắt</option>
-              </select>
-            </div>
+        <section className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-outline-variant px-4 py-3">
+            <select
+              value={filters.discount_type}
+              onChange={(event) => {
+                setPage(1);
+                setFilters((previous) => ({ ...previous, discount_type: event.target.value }));
+              }}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="">Tất cả loại</option>
+              <option value="ORDER">Giảm đơn hàng</option>
+              <option value="SHIPPING">Giảm phí vận chuyển</option>
+            </select>
+            <select
+              value={filters.status}
+              onChange={(event) => {
+                setPage(1);
+                setFilters((previous) => ({ ...previous, status: event.target.value }));
+              }}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="">Tất cả thời hạn</option>
+              <option value="valid">Còn hiệu lực</option>
+              <option value="expired">Đã hết hạn</option>
+            </select>
+            <select
+              value={filters.is_active}
+              onChange={(event) => {
+                setPage(1);
+                setFilters((previous) => ({ ...previous, is_active: event.target.value }));
+              }}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="">Tất cả trạng thái</option>
+              <option value="true">Đang bật</option>
+              <option value="false">Đã tắt</option>
+            </select>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1020px] text-left">
-              <thead className="bg-surface-container-low">
-                <tr className="text-xs uppercase tracking-wider text-on-surface-variant">
-                  <th className="px-md py-sm">Mã voucher</th>
-                  <th className="px-md py-sm">Ưu đãi</th>
-                  <th className="px-md py-sm">Loại áp dụng</th>
-                  <th className="px-md py-sm">Lượt dùng</th>
-                  <th className="px-md py-sm">Hết hạn</th>
-                  <th className="px-md py-sm">Trạng thái</th>
-                  <th className="px-md py-sm text-right">Thao tác</th>
+            <table className="w-full min-w-[1040px] text-left text-sm">
+              <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                <tr>
+                  <th className="w-[24%] px-4 py-3">Mã voucher</th>
+                  <th className="w-[10%] px-4 py-3 text-right">Mức giảm</th>
+                  <th className="w-[14%] px-4 py-3 text-right">Giảm tối đa</th>
+                  <th className="w-[13%] px-4 py-3">Loại áp dụng</th>
+                  <th className="w-[9%] px-4 py-3 text-right">Lượt dùng</th>
+                  <th className="w-[11%] px-4 py-3">Hết hạn</th>
+                  <th className="w-[13%] px-4 py-3">Trạng thái</th>
+                  <th className="w-[6%] px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant">
                 {loading ? (
                   <tr>
-                    <td colSpan="7" className="px-md py-xl text-center"><Spin /></td>
+                    <td colSpan="8" className="px-4 py-10 text-center"><Spin /></td>
                   </tr>
                 ) : vouchers.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="px-md py-xl text-center text-on-surface-variant">
+                    <td colSpan="8" className="px-4 py-10 text-center text-on-surface-variant">
                       Không có voucher phù hợp.
                     </td>
                   </tr>
@@ -353,37 +348,34 @@ const AdminVoucherListPage = () => {
                   vouchers.map((voucher) => {
                     const status = getVoucherStatus(voucher);
                     return (
-                      <tr key={voucher.id} className="hover:bg-surface-container-low/50">
-                        <td className="px-md py-md">
-                          <div className="inline-flex rounded-md bg-primary/10 px-2.5 py-1 font-mono text-sm font-bold tracking-wide text-primary">
+                      <tr key={voucher.id} className="transition-colors hover:bg-surface-container-low/70">
+                        <td className="px-4 py-3">
+                          <div className="inline-flex rounded-md bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold tracking-wide text-primary">
                             {voucher.code}
                           </div>
-                          <p className="mt-2 max-w-xs truncate text-sm text-on-surface-variant">
-                            {voucher.description || 'Không có mô tả'}
+                          <p className="mt-1 max-w-xs truncate text-xs text-on-surface-variant">
+                            {voucher.description || '—'}
                           </p>
                         </td>
-                        <td className="px-md py-md">
-                          <p className="font-semibold text-error">
-                            Giảm {Number(voucher.discount_amount)}%
-                          </p>
-                          <p className="mt-1 text-xs text-on-surface-variant">
-                            Tối đa{' '}
-                            {voucher.max_discount_amount === null
-                              ? 'không giới hạn'
-                              : formatMoney(voucher.max_discount_amount)}
-                          </p>
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-error">
+                          -{Number(voucher.discount_amount)}%
                         </td>
-                        <td className="px-md py-md text-sm">
-                          {voucher.discount_type === 'SHIPPING'
-                            ? 'Phí vận chuyển'
-                            : 'Đơn hàng'}
+                        <td className="whitespace-nowrap px-4 py-3 text-right text-xs tabular-nums text-on-surface-variant">
+                          {voucher.max_discount_amount === null
+                            ? 'Không giới hạn'
+                            : formatMoney(voucher.max_discount_amount)}
                         </td>
-                        <td className="px-md py-md font-medium">
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-on-surface">
+                          {voucher.discount_type === 'SHIPPING' ? 'Phí vận chuyển' : 'Đơn hàng'}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-on-surface">
                           {Number(voucher.usage_limit).toLocaleString('vi-VN')}
                         </td>
-                        <td className="px-md py-md text-sm">{formatDate(voucher.expiry_date)}</td>
-                        <td className="px-md py-md">
-                          <div className="flex items-center gap-3">
+                        <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-on-surface-variant">
+                          {formatDate(voucher.expiry_date)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <div className="flex items-center gap-2">
                             <Switch
                               size="small"
                               checked={Boolean(voucher.is_active)}
@@ -391,21 +383,22 @@ const AdminVoucherListPage = () => {
                               disabled={status.key === 'expired'}
                               onChange={(checked) => handleStatusChange(voucher, checked)}
                             />
-                            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${status.classes}`}>
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${status.classes}`}>
                               {status.label}
                             </span>
                           </div>
                         </td>
-                        <td className="px-md py-md">
-                          <div className="flex justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() => openEditForm(voucher)}
-                              className="rounded-lg border border-outline-variant px-sm py-2 text-sm text-on-surface hover:bg-surface-container"
-                            >
-                              Chỉnh sửa
-                            </button>
-                          </div>
+                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                          <ActionMenu
+                            items={[
+                              {
+                                key: 'edit',
+                                label: 'Chỉnh sửa',
+                                icon: 'edit',
+                                onClick: () => openEditForm(voucher),
+                              },
+                            ]}
+                          />
                         </td>
                       </tr>
                     );

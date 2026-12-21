@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import ActionMenu from './ActionMenu';
 
 const formatCurrency = (value) => `${Number(value || 0).toLocaleString('vi-VN')}₫`;
 
@@ -68,27 +69,27 @@ const OrdersTable = ({ orders = [], isLoading = false, onViewAll }) => {
   };
 
   return (
-    <section className="bg-white rounded-xl border border-outline-variant overflow-hidden">
-      <div className="p-md flex justify-between items-center border-b border-outline-variant">
-        <h3 className="font-headline-sm text-on-surface">Đơn hàng gần đây</h3>
+    <section className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+      <div className="flex items-center justify-between border-b border-outline-variant px-4 py-3.5">
+        <h3 className="text-base font-semibold text-on-surface">Đơn hàng gần đây</h3>
         <button
           type="button"
           onClick={handleViewAll}
-          className="text-primary font-label-md hover:underline transition-all"
+          className="text-xs font-medium text-primary hover:underline"
         >
           Xem tất cả
         </button>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-left">
-          <thead className="bg-surface-container-low">
+        <table className="w-full min-w-[820px] text-left text-sm">
+          <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
             <tr>
-              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Mã đơn hàng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Khách hàng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Ngày đặt</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Tổng cộng</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant whitespace-nowrap">Trạng thái</th>
-              <th className="px-md py-4 font-label-md text-on-surface-variant text-right whitespace-nowrap">Hành động</th>
+              <th className="px-4 py-3 whitespace-nowrap">Mã đơn hàng</th>
+              <th className="px-4 py-3 whitespace-nowrap">Khách hàng</th>
+              <th className="px-4 py-3 whitespace-nowrap">Ngày đặt</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Tổng cộng</th>
+              <th className="px-4 py-3 whitespace-nowrap">Trạng thái</th>
+              <th className="px-4 py-3 text-right whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-outline-variant">
@@ -105,25 +106,27 @@ const OrdersTable = ({ orders = [], isLoading = false, onViewAll }) => {
                 .sort((a, b) => Number(b.id || 0) - Number(a.id || 0))
                 .slice(0, 5)
                 .map((order) => (
-                <tr key={order.id} className="hover:bg-surface-container-lowest transition-colors">
-                  <td className="px-md py-4 font-bold text-primary">#ORD-{order.id}</td>
-                  <td className="px-md py-4 text-body-sm">{order.full_name || getNameFromCustomer(order.customer) || 'Khách hàng'}</td>
-                  <td className="px-md py-4 text-body-sm">{formatDate(order.created_at || order.createdAt)}</td>
-                  <td className="px-md py-4 font-bold">{formatCurrency(order.final_price || order.total_price || 0)}</td>
-                  <td className="px-md py-4">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusBadgeClass(order.status)}`}>
+                <tr key={order.id} className="transition-colors hover:bg-surface-container-low/70">
+                  <td className="whitespace-nowrap px-4 py-3 font-semibold text-primary">#ORD-{order.id}</td>
+                  <td className="px-4 py-3 text-on-surface">{order.full_name || getNameFromCustomer(order.customer) || 'Khách hàng'}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-on-surface-variant">{formatDate(order.created_at || order.createdAt)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-on-surface">{formatCurrency(order.final_price || order.total_price || 0)}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusBadgeClass(order.status)}`}>
                       {getStatusLabel(order.status)}
                     </span>
                   </td>
-                  <td className="px-md py-4">
-                    <button
-                      type="button"
-                      onClick={() => handleViewDetail(order.id)}
-                      className="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all text-xl"
-                      title="Xem chi tiết đơn hàng"
-                    >
-                      arrow_outward
-                    </button>
+                  <td className="whitespace-nowrap px-4 py-3 text-right">
+                    <ActionMenu
+                      items={[
+                        {
+                          key: 'detail',
+                          label: 'Xem chi tiết',
+                          icon: 'visibility',
+                          onClick: () => handleViewDetail(order.id),
+                        },
+                      ]}
+                    />
                   </td>
                 </tr>
               ))

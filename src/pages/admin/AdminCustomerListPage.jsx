@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/admin/PageHeader';
+import ActionMenu from '../../components/admin/ActionMenu';
 import CustomerService from '../../services/CustomerService';
 
 const normalizeCustomerName = (customer) => {
@@ -25,6 +26,7 @@ const formatMoney = (value) => {
 };
 
 const AdminCustomerListPage = () => {
+  const navigate = useNavigate();
   const [customers, setCustomers] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: 'name', direction: 'asc' });
   const [pagination, setPagination] = useState(null);
@@ -142,213 +144,216 @@ const AdminCustomerListPage = () => {
   };
 
   return (
-    <main className="pt-16 min-h-screen bg-surface">
-      <div className="p-lg max-w-[1280px] mx-auto w-full space-y-lg">
+    <main className="min-h-screen bg-surface pt-14">
+      <div className="mx-auto w-full space-y-5">
         <PageHeader
           title="Quản lý khách hàng"
           subtitle={`Tổng cộng ${totalCustomers.toLocaleString('vi-VN')} khách hàng trong hệ thống.`}
-          actions={<button
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-lg py-sm font-medium text-on-primary transition hover:bg-primary-container"
+          actions={
+            <button
+              type="button"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary transition-colors hover:bg-primary-container"
             >
-              <span className="material-symbols-outlined">download</span> Xuất báo cáo
-          </button>}
+              <span className="material-symbols-outlined text-[18px]">download</span>
+              Xuất báo cáo
+            </button>
+          }
         />
 
         {error && (
-          <div className="rounded-lg border border-error/30 bg-error-container/30 px-md py-sm text-sm text-error">
+          <div className="rounded-lg border border-error/30 bg-error-container/30 px-4 py-3 text-xs text-error">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg hover:border-primary transition-colors group">
-            <div className="flex justify-between items-start">
-              <div className="bg-secondary-container p-2 rounded-lg">
-                <span className="material-symbols-outlined text-primary">person_add</span>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <div className="flex items-start justify-between">
+              <div className="rounded-lg bg-secondary-container p-2">
+                <span className="material-symbols-outlined text-[20px] text-primary">person_add</span>
               </div>
-              <span className="text-success text-body-sm text-[#10b981] font-bold">+12%</span>
+              <span className="text-xs font-semibold text-emerald-600">+12%</span>
             </div>
-            <div className="mt-4">
-              <p className="text-label-sm text-secondary">Khách hàng mới (Tháng này)</p>
-              <h3 className="text-headline-md font-headline-md mt-1">{customersThisMonth}</h3>
+            <div className="mt-3">
+              <p className="text-xs font-medium text-on-surface-variant">Khách hàng mới (Tháng này)</p>
+              <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{customersThisMonth}</h3>
             </div>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg hover:border-primary transition-colors">
-            <div className="flex justify-between items-start">
-              <div className="bg-secondary-container p-2 rounded-lg">
-                <span className="material-symbols-outlined text-primary">sync</span>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <div className="flex items-start justify-between">
+              <div className="rounded-lg bg-secondary-container p-2">
+                <span className="material-symbols-outlined text-[20px] text-primary">sync</span>
               </div>
-              <span className="text-success text-body-sm text-[#10b981] font-bold">+2.4%</span>
+              <span className="text-xs font-semibold text-emerald-600">+2.4%</span>
             </div>
-            <div className="mt-4">
-              <p className="text-label-sm text-secondary">Tỷ lệ duy trì</p>
-              <h3 className="text-headline-md font-headline-md mt-1">84.2%</h3>
+            <div className="mt-3">
+              <p className="text-xs font-medium text-on-surface-variant">Tỷ lệ duy trì</p>
+              <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">84.2%</h3>
             </div>
           </div>
-          <div className="bg-surface-container-lowest border border-outline-variant p-md rounded-lg hover:border-primary transition-colors">
-            <div className="flex justify-between items-start">
-              <div className="bg-secondary-container p-2 rounded-lg">
-                <span className="material-symbols-outlined text-primary">payments</span>
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+            <div className="flex items-start justify-between">
+              <div className="rounded-lg bg-secondary-container p-2">
+                <span className="material-symbols-outlined text-[20px] text-primary">payments</span>
               </div>
-              <span className="text-success text-body-sm text-[#10b981] font-bold">+5.1%</span>
+              <span className="text-xs font-semibold text-emerald-600">+5.1%</span>
             </div>
-            <div className="mt-4">
-              <p className="text-label-sm text-secondary">Chi tiêu trung bình</p>
-              <h3 className="text-headline-md font-headline-md mt-1">{formatMoney(averageSpend)}</h3>
+            <div className="mt-3">
+              <p className="text-xs font-medium text-on-surface-variant">Chi tiêu trung bình</p>
+              <h3 className="mt-1 text-2xl font-semibold tabular-nums text-on-surface">{formatMoney(averageSpend)}</h3>
             </div>
           </div>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
-          <div className="p-md border-b border-outline-variant flex flex-wrap gap-4 items-center justify-between">
-            <div className="flex gap-4 flex-wrap">
-              <div className="relative">
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="appearance-none bg-surface-container border-none rounded-lg px-4 py-2 pr-10 text-body-sm font-label-md text-on-surface-variant focus:ring-2 focus:ring-primary"
-                >
-                  <option value="all">Tất cả trạng thái</option>
-                  <option value="active">Đang hoạt động</option>
-                  <option value="inactive">Không hoạt động</option>
-                  <option value="suspended">Đã khóa</option>
-                </select>
-                <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
-              </div>
-              <div className="relative">
-                <select
-                  value={tierFilter}
-                  onChange={(e) => setTierFilter(e.target.value)}
-                  className="appearance-none bg-surface-container border-none rounded-lg px-4 py-2 pr-10 text-body-sm font-label-md text-on-surface-variant focus:ring-2 focus:ring-primary"
-                >
-                  <option value="all">Cấp bậc thành viên</option>
-                  <option value="diamond">Kim cương</option>
-                  <option value="gold">Vàng</option>
-                  <option value="silver">Bạc</option>
-                  <option value="bronze">Đồng</option>
-                </select>
-                <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="p-2 text-outline hover:text-primary transition-colors"><span className="material-symbols-outlined">sort</span></button>
-              <button className="p-2 text-outline hover:text-primary transition-colors"><span className="material-symbols-outlined">filter_list</span></button>
-            </div>
+        <div className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+          <div className="flex flex-wrap items-center gap-2.5 border-b border-outline-variant px-4 py-3">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="inactive">Không hoạt động</option>
+              <option value="suspended">Đã khóa</option>
+            </select>
+            <select
+              value={tierFilter}
+              onChange={(e) => setTierFilter(e.target.value)}
+              className="h-9 rounded-lg border border-outline-variant bg-surface-container-low px-3 text-xs font-medium text-on-surface outline-none focus:border-primary"
+            >
+              <option value="all">Cấp bậc thành viên</option>
+              <option value="diamond">Kim cương</option>
+              <option value="gold">Vàng</option>
+              <option value="silver">Bạc</option>
+              <option value="bronze">Đồng</option>
+            </select>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead className="bg-surface-bright border-b border-outline-variant">
+            <table className="w-full min-w-[960px] text-left text-sm">
+              <thead className="border-b border-outline-variant bg-surface-container-low text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                 <tr>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('name')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Khách hàng
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'name' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('status')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Trạng thái
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'status' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => handleSort('orders')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
-                      Số đơn hàng
-                      <span className="material-symbols-outlined text-[16px]">
+                      Số đơn
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'orders' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => handleSort('total_spent')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Tổng chi tiêu
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'total_spent' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider">
+                  <th className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => handleSort('last_active')}
-                      className="inline-flex items-center gap-2 font-semibold text-on-surface hover:text-primary"
+                      className="inline-flex items-center gap-1 uppercase hover:text-primary"
                     >
                       Hoạt động cuối
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[14px]">
                         {sortConfig.key === 'last_active' ? (sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}
                       </span>
                     </button>
                   </th>
-                  <th className="px-md py-4 font-label-md text-label-md text-secondary uppercase tracking-wider text-right">Hành động</th>
+                  <th className="px-4 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant">
                 {loading ? (
                   <tr>
-                    <td colSpan="6" className="px-md py-8 text-center text-on-surface-variant">Đang tải khách hàng...</td>
+                    <td colSpan="7" className="px-4 py-8 text-center text-on-surface-variant">Đang tải khách hàng...</td>
                   </tr>
                 ) : customers.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="px-md py-8 text-center text-on-surface-variant">Chưa có khách hàng nào.</td>
+                    <td colSpan="7" className="px-4 py-8 text-center text-on-surface-variant">Chưa có khách hàng nào.</td>
                   </tr>
                 ) : (
-                  sortedCustomers.map((customer) => (
-                    <tr key={customer.id ?? customer._id ?? customer.user_id ?? customer.email} className="hover:bg-surface-container transition-colors group">
-                      <td className="px-md py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-variant shrink-0">
-                            {customer.avatar ? (
-                              <img src={customer.avatar} alt={normalizeCustomerName(customer)} className="w-full h-full object-cover" />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-surface-container text-secondary">{normalizeCustomerName(customer).charAt(0)}</div>
-                            )}
+                  sortedCustomers.map((customer) => {
+                    const customerId = customer.id ?? customer._id ?? customer.user_id;
+                    return (
+                      <tr key={customerId ?? customer.email} className="transition-colors hover:bg-surface-container-low/70">
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <div className="flex items-center gap-3">
+                            <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-surface-container">
+                              {customer.avatar ? (
+                                <img src={customer.avatar} alt={normalizeCustomerName(customer)} className="h-full w-full object-cover" />
+                              ) : (
+                                <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-on-surface-variant">
+                                  {normalizeCustomerName(customer).charAt(0)}
+                                </div>
+                              )}
+                            </div>
+                            <span className="font-medium text-on-surface">{normalizeCustomerName(customer)}</span>
                           </div>
-                          <div>
-                            <p className="font-headline-sm text-body-md text-on-background">{normalizeCustomerName(customer)}</p>
-                            <p className="text-label-sm text-secondary">{normalizeCustomerEmail(customer)}</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-md py-4">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-medium ${customer.status === 'INACTIVE' ? 'bg-[#fef2f2] text-[#dc2626]' : customer.status === 'ACTIVE' ? 'bg-[#ecfdf5] text-[#059669]' : 'bg-surface-variant text-on-surface-variant'}`}>
-                          {customer.status === 'ACTIVE' ? 'Đang hoạt động' : customer.status === 'INACTIVE' ? 'Không hoạt động' : customer.status ?? '-'}
-                        </span>
-                      </td>
-                      <td className="px-md py-4 text-body-md">{customer.total_orders ?? customer.order_count ?? customer.orders_count ?? '-'}</td>
-                      <td className="px-md py-4 text-body-md font-bold text-primary">{formatMoney(customer.total_spent ?? customer.total_spent_vnd ?? customer.total_spent_value ?? customer.total_spent_amount)}</td>
-                      <td className="px-md py-4 text-body-md text-secondary">{lastActiveLabel(customer)}</td>
-                      <td className="px-md py-4 text-right">
-                        <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Link to={`/admin/customers/${customer.id ?? customer._id ?? customer.user_id}`}>
-                            <button className="p-2 text-outline hover:text-primary transition-colors">
-                              <span className="material-symbols-outlined">visibility</span>
-                            </button>
-                          </Link>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-on-surface-variant">{normalizeCustomerEmail(customer)}</td>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${customer.status === 'INACTIVE' ? 'bg-error-container/60 text-error' : customer.status === 'ACTIVE' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-surface-container text-on-surface-variant'}`}>
+                            {customer.status === 'ACTIVE' ? 'Đang hoạt động' : customer.status === 'INACTIVE' ? 'Không hoạt động' : customer.status ?? '—'}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-on-surface">
+                          {customer.total_orders ?? customer.order_count ?? customer.orders_count ?? 0}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-primary">
+                          {formatMoney(customer.total_spent ?? customer.total_spent_vnd ?? customer.total_spent_value ?? customer.total_spent_amount)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-on-surface-variant">{lastActiveLabel(customer)}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                          <ActionMenu
+                            items={[
+                              {
+                                key: 'detail',
+                                label: 'Xem chi tiết',
+                                icon: 'visibility',
+                                onClick: () => navigate(`/admin/customers/${customerId}`),
+                              },
+                            ]}
+                          />
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>

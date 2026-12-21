@@ -4,6 +4,7 @@ import Cookies from 'js-cookie';
 import ConfirmModal from './ConfirmModal';
 import ProfileService from '../../services/ProfileService';
 import { Popconfirm } from 'antd';
+import { useTheme } from '../../context/ThemeContext';
 
 const BACKEND_ORIGIN = (import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:8000/api').replace(/\/api\/?$/, '');
 
@@ -34,6 +35,7 @@ const getRoleLabel = (profile) => {
 };
 
 const AdminSidebar = ({ isOpen = false, onClose = () => { } }) => {
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
@@ -114,7 +116,7 @@ const AdminSidebar = ({ isOpen = false, onClose = () => { } }) => {
       {/* Logo Section */}
       <div className="mb-5 flex min-h-12 items-center justify-between px-2 md:justify-center lg:justify-start">
         <div className="flex min-w-0 items-center gap-2.5">
-          <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9 shrink-0" />
+          <img src={isDark ? '/logo-dark.svg' : '/logo.svg'} alt="Clothes Shop" className="h-9 w-9 shrink-0" />
           <div className="min-w-0 md:hidden lg:block">
             <h1 className="truncate text-sm font-semibold uppercase tracking-[0.16em] text-on-surface">
               Clothes Shop
