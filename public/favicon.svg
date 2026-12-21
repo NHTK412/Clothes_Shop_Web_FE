@@ -1,17 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Clothes Shop Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Clothes Shop Favicon">
   <defs>
-    <linearGradient id="cs-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0052FF"/>
-      <stop offset="100%" stop-color="#003EC7"/>
+    <linearGradient id="cs-badge" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141E33"/>
+      <stop offset="100%" stop-color="#090E1A"/>
     </linearGradient>
-    <linearGradient id="cs-shine" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="cs-cobalt-bright" x1="30" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4D88FF"/>
+      <stop offset="100%" stop-color="#0052FF"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cs-bg)"/>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cs-shine)"/>
-  <path d="M28.5 21.5C28.5 19.3 30.1 17.5 32.2 17.5C34.2 17.5 35.8 19.1 35.8 21C35.8 22.8 34.5 24 32.8 24.8L32 25.2V27" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 27L16.5 36.2C15.2 37 15.7 39 17.2 39H20.5V45.5C20.5 46.6 21.4 47.5 22.5 47.5H41.5C42.6 47.5 43.5 46.6 43.5 45.5V39H46.8C48.3 39 48.8 37 47.5 36.2L32 27Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M27.5 29.8L32 34L36.5 29.8" stroke="#B7C4FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#cs-badge)"/>
+  <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="14.25" stroke="#283858" stroke-width="1.5"/>
+
+  <!-- White editorial "C" -->
+  <path
+    d="M35.6 20.6C33.4 18.4 30.1 17 26.4 17C18.2 17 12.2 23.4 12.2 32C12.2 40.6 18.2 47 26.4 47C30.2 47 33.5 45.5 35.8 43.2"
+    stroke="#F8FAFC"
+    stroke-width="4.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Interlocking Cobalt "S" -->
+  <path
+    d="M48.4 22.6C47 19.4 43.8 17.5 39.8 17.5C34.9 17.5 31.4 20.4 31.4 24.4C31.4 28.4 34.8 30.2 40 31.6C45.6 33 49.6 35.1 49.6 40C49.6 44.5 45.6 47.4 40 47.4C35.6 47.4 32.1 45.5 30.5 42.2"
+    stroke="#0C1322"
+    stroke-width="7.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M48.4 22.6C47 19.4 43.8 17.5 39.8 17.5C34.9 17.5 31.4 20.4 31.4 24.4C31.4 28.4 34.8 30.2 40 31.6C45.6 33 49.6 35.1 49.6 40C49.6 44.5 45.6 47.4 40 47.4C35.6 47.4 32.1 45.5 30.5 42.2"
+    stroke="url(#cs-cobalt-bright)"
+    stroke-width="4.0"
+    stroke-linecap="round"
+  />
+  <circle cx="49.5" cy="17.2" r="2.1" fill="#4D88FF"/>
 </svg>

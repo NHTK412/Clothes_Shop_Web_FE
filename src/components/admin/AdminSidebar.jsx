@@ -116,7 +116,7 @@ const AdminSidebar = ({ isOpen = false, onClose = () => { } }) => {
         <div className="flex min-w-0 items-center gap-2.5">
           <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9 shrink-0" />
           <div className="min-w-0 md:hidden lg:block">
-            <h1 className="truncate font-headline-sm text-headline-sm font-bold text-primary">
+            <h1 className="truncate text-sm font-semibold uppercase tracking-[0.16em] text-on-surface">
               Clothes Shop
             </h1>
             <p className="mt-0.5 text-label-sm uppercase tracking-widest text-on-surface-variant">

@@ -4,8 +4,8 @@ const ClientFooter = () => {
             <div className="mx-auto flex max-w-max-width flex-col justify-between gap-8 px-4 py-10 sm:px-6 md:flex-row lg:px-10 lg:py-16">
                 <div className="flex flex-col gap-sm lg:min-w-[420px] lg:max-w-lg">
                     <div className="flex items-center gap-2.5">
-                        <img src="/logo.svg" alt="Clothes Shop" className="h-8 w-8" />
-                        <span className="text-headline-sm font-headline-sm text-on-surface">Clothes Shop</span>
+                        <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9" />
+                        <span className="text-base font-semibold tracking-[0.16em] uppercase text-on-surface">Clothes Shop</span>
                     </div>
                     <p className="text-pretty font-body-sm text-body-sm leading-6 text-secondary">
                         Trải nghiệm thời trang cao cấp với sự tinh tế trong từng đường nét thiết kế.
