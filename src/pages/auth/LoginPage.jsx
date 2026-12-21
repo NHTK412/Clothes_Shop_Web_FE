@@ -20,16 +20,10 @@ const LoginPage = () => {
     const handleGoogleLogin = async () => {
         try {
             const result = await signInWithPopup(auth, googleProvider);
-
-            console.log("Google login result:", result);
-            console.log("Email:", result.user.email);
-            console.log("UID: ", result.user.uid);
-            console.log("displayName: ", result.user.displayName);
+            const idToken = await result.user.getIdToken();
 
             const oauthData = {
-                email: result.user.email,
-                uid: result.user.uid,
-                name: result.user.displayName,
+                id_token: idToken,
                 provider: "GOOGLE"
             };
 
@@ -37,16 +31,21 @@ const LoginPage = () => {
             notification.success({
                 title: "Đăng nhập thành công",
                 description: "Bạn đã đăng nhập thành công. Chuyển hướng đến trang chủ...",
-            })
+            });
 
             Cookies.set("access_token", response.access_token, {
-                expires: response.expires_in / (60 * 60 * 24)
+                expires: response.expires_in / (60 * 60 * 24),
+                sameSite: "Lax",
+                secure: window.location.protocol === "https:",
             });
 
             navigate('/');
         }
-        catch (error) {
-            console.error("Google login error:", error);
+        catch {
+            notification.error({
+                title: "Đăng nhập thất bại",
+                description: "Không thể đăng nhập bằng Google. Vui lòng thử lại.",
+            });
         }
     }
 
