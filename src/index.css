@@ -170,29 +170,29 @@ body {
     vertical-align: middle;
 }
 
-/* Dark mode compatibility for legacy hardcoded light utility classes inside Admin */
-html.dark .admin-shell-content .bg-white {
+/* Dark mode compatibility for legacy hardcoded light utility classes across Admin & Storefront */
+html.dark .bg-white {
     background-color: var(--cs-surface-container-lowest) !important;
 }
 
-html.dark .admin-shell-content .bg-gray-50,
-html.dark .admin-shell-content .bg-gray-100 {
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
     background-color: var(--cs-surface-container) !important;
 }
 
-html.dark .admin-shell-content .border-gray-200,
-html.dark .admin-shell-content .border-gray-300 {
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
     border-color: var(--cs-outline-variant) !important;
 }
 
-html.dark .admin-shell-content .text-gray-900,
-html.dark .admin-shell-content .text-gray-800 {
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
     color: var(--cs-on-surface) !important;
 }
 
-html.dark .admin-shell-content .text-gray-700,
-html.dark .admin-shell-content .text-gray-600,
-html.dark .admin-shell-content .text-gray-500 {
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
     color: var(--cs-on-surface-variant) !important;
 }
 

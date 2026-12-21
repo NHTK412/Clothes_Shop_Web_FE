@@ -1,10 +1,13 @@
+import { useTheme } from "../../context/ThemeContext";
+
 const ClientFooter = () => {
+    const { isDark } = useTheme();
     return (
         <footer className="bg-surface-container">
             <div className="mx-auto flex max-w-max-width flex-col justify-between gap-8 px-4 py-10 sm:px-6 md:flex-row lg:px-10 lg:py-16">
                 <div className="flex flex-col gap-sm lg:min-w-[420px] lg:max-w-lg">
                     <div className="flex items-center gap-2.5">
-                        <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9" />
+                        <img src={isDark ? "/logo-dark.svg" : "/logo.svg"} alt="Clothes Shop" className="h-9 w-9" />
                         <span className="text-base font-semibold tracking-[0.16em] uppercase text-on-surface">Clothes Shop</span>
                     </div>
                     <p className="text-pretty font-body-sm text-body-sm leading-6 text-secondary">

@@ -2,8 +2,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 import CartService from "../../services/CartService";
+import { useTheme } from "../../context/ThemeContext";
 
 const ClientHeader = () => {
+    const { isDark, toggleTheme } = useTheme();
     const location = useLocation();
     const navigate = useNavigate();
     const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(Cookies.get("access_token")));
@@ -57,7 +59,7 @@ const ClientHeader = () => {
         <header className="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
             <div className="relative mx-auto flex w-full max-w-max-width items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-10">
                 <Link className="flex shrink-0 items-center gap-2.5 text-on-surface transition-opacity hover:opacity-85" to="/">
-                    <img src="/logo.svg" alt="Clothes Shop" className="h-9 w-9 sm:h-10 sm:w-10" />
+                    <img src={isDark ? "/logo-dark.svg" : "/logo.svg"} alt="Clothes Shop" className="h-9 w-9 sm:h-10 sm:w-10" />
                     <span className="text-base font-semibold tracking-[0.16em] uppercase sm:text-lg">Clothes Shop</span>
                 </Link>
                 <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex">
