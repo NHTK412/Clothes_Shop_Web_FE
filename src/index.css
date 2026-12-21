@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
 
 @keyframes fadeIn {
     from {
@@ -12,53 +13,53 @@
 }
 
 @theme {
-    --color-inverse-primary: #b7c4ff;
-    --color-error: #ba1a1a;
-    --color-surface-dim: #d8dadc;
-    --color-outline-variant: #c3c5d9;
-    --color-on-tertiary-container: #dae5ff;
-    --color-secondary-fixed-dim: #bcc7da;
-    --color-on-primary-fixed-variant: #0038b6;
-    --color-on-error-container: #93000a;
-    --color-surface: #f7f9fb;
-    --color-surface-variant: #e0e3e5;
-    --color-on-tertiary-fixed: #001b3d;
-    --color-primary-fixed-dim: #b7c4ff;
-    --color-primary-fixed: #dde1ff;
-    --color-surface-container-lowest: #ffffff;
-    --color-secondary-container: #d8e3f7;
-    --color-secondary: #545f70;
-    --color-outline: #737688;
-    --color-tertiary-container: #51678d;
-    --color-tertiary-fixed-dim: #b1c7f2;
-    --color-on-primary-fixed: #001452;
-    --color-on-secondary-container: #5a6576;
-    --color-on-secondary-fixed-variant: #3d4757;
-    --color-on-tertiary: #ffffff;
-    --color-surface-container: #eceef0;
-    --color-inverse-on-surface: #eff1f3;
-    --color-on-error: #ffffff;
-    --color-inverse-surface: #2d3133;
-    --color-on-primary-container: #dfe3ff;
-    --color-surface-tint: #004ced;
-    --color-secondary-fixed: #d8e3f7;
-    --color-background: #f7f9fb;
-    --color-surface-container-low: #f2f4f6;
-    --color-on-primary: #ffffff;
-    --color-on-surface-variant: #434656;
-    --color-tertiary-fixed: #d6e3ff;
-    --color-tertiary: #394f73;
-    --color-surface-container-highest: #e0e3e5;
-    --color-error-container: #ffdad6;
-    --color-surface-bright: #f7f9fb;
-    --color-primary: #003ec7;
-    --color-on-surface: #191c1e;
-    --color-on-tertiary-fixed-variant: #31476b;
-    --color-on-background: #191c1e;
-    --color-on-secondary: #ffffff;
-    --color-surface-container-high: #e6e8ea;
-    --color-on-secondary-fixed: #111c2a;
-    --color-primary-container: #0052ff;
+    --color-inverse-primary: var(--cs-inverse-primary);
+    --color-error: var(--cs-error);
+    --color-surface-dim: var(--cs-surface-dim);
+    --color-outline-variant: var(--cs-outline-variant);
+    --color-on-tertiary-container: var(--cs-on-tertiary-container);
+    --color-secondary-fixed-dim: var(--cs-secondary-fixed-dim);
+    --color-on-primary-fixed-variant: var(--cs-on-primary-fixed-variant);
+    --color-on-error-container: var(--cs-on-error-container);
+    --color-surface: var(--cs-surface);
+    --color-surface-variant: var(--cs-surface-variant);
+    --color-on-tertiary-fixed: var(--cs-on-tertiary-fixed);
+    --color-primary-fixed-dim: var(--cs-primary-fixed-dim);
+    --color-primary-fixed: var(--cs-primary-fixed);
+    --color-surface-container-lowest: var(--cs-surface-container-lowest);
+    --color-secondary-container: var(--cs-secondary-container);
+    --color-secondary: var(--cs-secondary);
+    --color-outline: var(--cs-outline);
+    --color-tertiary-container: var(--cs-tertiary-container);
+    --color-tertiary-fixed-dim: var(--cs-tertiary-fixed-dim);
+    --color-on-primary-fixed: var(--cs-on-primary-fixed);
+    --color-on-secondary-container: var(--cs-on-secondary-container);
+    --color-on-secondary-fixed-variant: var(--cs-on-secondary-fixed-variant);
+    --color-on-tertiary: var(--cs-on-tertiary);
+    --color-surface-container: var(--cs-surface-container);
+    --color-inverse-on-surface: var(--cs-inverse-on-surface);
+    --color-on-error: var(--cs-on-error);
+    --color-inverse-surface: var(--cs-inverse-surface);
+    --color-on-primary-container: var(--cs-on-primary-container);
+    --color-surface-tint: var(--cs-surface-tint);
+    --color-secondary-fixed: var(--cs-secondary-fixed);
+    --color-background: var(--cs-background);
+    --color-surface-container-low: var(--cs-surface-container-low);
+    --color-on-primary: var(--cs-on-primary);
+    --color-on-surface-variant: var(--cs-on-surface-variant);
+    --color-tertiary-fixed: var(--cs-tertiary-fixed);
+    --color-tertiary: var(--cs-tertiary);
+    --color-surface-container-highest: var(--cs-surface-container-highest);
+    --color-error-container: var(--cs-error-container);
+    --color-surface-bright: var(--cs-surface-bright);
+    --color-primary: var(--cs-primary);
+    --color-on-surface: var(--cs-on-surface);
+    --color-on-tertiary-fixed-variant: var(--cs-on-tertiary-fixed-variant);
+    --color-on-background: var(--cs-on-background);
+    --color-on-secondary: var(--cs-on-secondary);
+    --color-surface-container-high: var(--cs-surface-container-high);
+    --color-on-secondary-fixed: var(--cs-on-secondary-fixed);
+    --color-primary-container: var(--cs-primary-container);
 
     --radius: 0.125rem;
     --radius-lg: 0.25rem;
@@ -85,6 +86,12 @@
     --font-label-md: "Inter", sans-serif;
     --font-label-sm: "Inter", sans-serif;
     --font-display-lg: "Inter", sans-serif;
+}
+
+body {
+    background-color: var(--cs-background);
+    color: var(--cs-on-background);
+    font-family: "Inter", sans-serif;
 }
 
 @utility text-headline-md {
@@ -121,7 +128,7 @@
 @utility text-label-md {
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     font-weight: 500;
 }
 
@@ -137,14 +144,22 @@
     font-weight: 400;
 }
 
-/* Admin responsive shell: phone < 768px, tablet 768-1023px, laptop >= 1024px */
+/* ==========================================================================
+   Unified Admin Workspace Shell (full-width fluid container, compact rhythm)
+   ========================================================================== */
 .admin-shell-content {
     min-width: 0;
     overflow-x: hidden;
 }
 
+.admin-shell-content main > div {
+    max-width: 100% !important;
+    width: 100%;
+    padding: 1.25rem 1.75rem !important;
+}
+
 .admin-shell-content table:not([class*="min-w-"]) {
-    min-width: 880px;
+    min-width: 900px;
 }
 
 .admin-shell-content table th {
@@ -153,6 +168,43 @@
 
 .admin-shell-content table td {
     vertical-align: middle;
+}
+
+/* Dark mode compatibility for legacy hardcoded light utility classes inside Admin */
+html.dark .admin-shell-content .bg-white {
+    background-color: var(--cs-surface-container-lowest) !important;
+}
+
+html.dark .admin-shell-content .bg-gray-50,
+html.dark .admin-shell-content .bg-gray-100 {
+    background-color: var(--cs-surface-container) !important;
+}
+
+html.dark .admin-shell-content .border-gray-200,
+html.dark .admin-shell-content .border-gray-300 {
+    border-color: var(--cs-outline-variant) !important;
+}
+
+html.dark .admin-shell-content .text-gray-900,
+html.dark .admin-shell-content .text-gray-800 {
+    color: var(--cs-on-surface) !important;
+}
+
+html.dark .admin-shell-content .text-gray-700,
+html.dark .admin-shell-content .text-gray-600,
+html.dark .admin-shell-content .text-gray-500 {
+    color: var(--cs-on-surface-variant) !important;
+}
+
+html.dark select,
+html.dark input,
+html.dark textarea {
+    color: var(--cs-on-surface);
+}
+
+html.dark select option {
+    background-color: var(--cs-surface-container-lowest);
+    color: var(--cs-on-surface);
 }
 
 @media (max-width: 767px) {
@@ -170,17 +222,17 @@
 
     .admin-shell-content button,
     .admin-shell-content select {
-        min-height: 40px;
+        min-height: 38px;
     }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
     .admin-shell-content main > div {
-        padding: 1.5rem !important;
+        padding: 1.25rem !important;
     }
 
     .admin-shell-content .p-lg {
-        padding: 1.5rem;
+        padding: 1.25rem;
     }
 }
 

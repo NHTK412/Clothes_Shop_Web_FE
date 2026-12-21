@@ -4,11 +4,14 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import routes from "./router/router";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 
-function App() {
+function AppShell() {
+  const { isDark } = useTheme();
+
   return (
     <Router>
-      <ToastContainer />
+      <ToastContainer theme={isDark ? "dark" : "light"} />
       <Routes>
         {routes.map((route) => {
           if (route.children) {
@@ -28,6 +31,14 @@ function App() {
         })}
       </Routes>
     </Router>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppShell />
+    </ThemeProvider>
   );
 }
 
